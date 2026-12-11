@@ -108,7 +108,7 @@ async function registerVehicle(){
   location:$("location").value.trim()
  }).select().single();
 
-vehicle_public_profilesfile(){
+ if(error){   $("result").textContent="Vehicle error: "+error.message;   return;  }   const profileUrl=location.origin+location.pathname+"?id="+vehicle.id;   $("result").innerHTML="<h3>Your QR Code</h3><div id='qr'></div>";   new QRCode($("qr"),{   text:profileUrl,   width:220,   height:220  }); }  async function loadPublicProfile(){
  const id=new URLSearchParams(location.search).get("id");
  if(!id)return;
  $("auth").classList.add("hidden");
