@@ -213,7 +213,11 @@ vehicles.forEach(vehicle=>{
    link.href=qrCanvas.toDataURL("image/png");
    link.click();
   };
-  $("savedqr"+vehicle.id).appendChild(downloadBtn);const stickerBtn=document.createElement("button");
+  $("savedqr"+vehicle.id).appendChild(downloadBtn);
+ $("savedqr"+vehicle.id).style.display="flex";
+$("savedqr"+vehicle.id).style.flexDirection="column";
+$("savedqr"+vehicle.id).style.alignItems="center";
+ const stickerBtn=document.createElement("button");
 stickerBtn.textContent="Print Emergency QR Sticker";
 stickerBtn.onclick=function(){
  const printWindow=window.open("","_blank");
