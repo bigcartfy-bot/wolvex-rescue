@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,52 +6,120 @@
 <title>Wolvex Rescue</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
-body{font-family:Arial;background:#071426;color:white;margin:0;padding:20px}
-main{max-width:650px;margin:30px auto}
-h1{color:#35b9ff;text-align:center}
-.card{background:#10253c;padding:22px;border-radius:12px;margin:18px 0}
-input,button{width:100%;padding:13px;margin:8px 0;border-radius:7px;box-sizing:border-box}
-input{background:#071426;color:white;border:1px solid #456}
-button{background:#168de0;color:white;border:0;font-weight:bold;cursor:pointer}
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:#071426;color:white;
+}
+main{max-width:650px;margin:25px auto}
+header{text-align:center;margin-bottom:25px}
+.logo{
+ display:inline-block;
+ background:#102d49;
+ border:2px solid #168de0;
+ padding:12px 20px;border-radius:14px;
+ color:#35b9ff;font-size:24px;font-weight:bold;
+}
+.tagline{color:#a9c2d8;font-size:14px}
+.card{
+ background:#10253c;padding:22px;
+ border:1px solid #244866;
+ border-radius:16px;margin:18px 0;
+ box-shadow:0 8px 25px #0004;
+}
+h2{color:#35b9ff;margin-top:0}
+input,button{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:9px;font-size:15px;
+}
+input{
+ background:#071426;color:white;
+ border:1px solid #456;
+}
+button{
+ background:#168de0;color:white;
+ border:0;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#0873bd}
 .small{color:#b9cde0;font-size:14px}
-a{color:#54c4ff}
 .hidden{display:none}
-.vehicle-card{border:1px solid #456;padding:15px;margin:12px 0;border-radius:8px}
-.saved-qr{background:white;padding:10px;width:max-content;margin:12px auto}
+.vehicle-card{
+ background:#071426;border:1px solid #456;
+ padding:15px;margin:12px 0;border-radius:12px;
+}
+.saved-qr{
+ background:white;padding:10px;
+ width:max-content;margin:12px auto;
+}
+a{color:#54c4ff}
+.profile-top{
+ text-align:center;padding:20px;
+ background:linear-gradient(135deg,#073c65,#10253c);
+ border-radius:13px;margin-bottom:18px;
+}
+.profile-top h2{font-size:25px;margin:10px 0}
+.vehicle-number{
+ font-size:25px;font-weight:bold;color:white;
+}
+.detail{
+ background:#071426;padding:14px;
+ border-radius:10px;margin:10px 0;
+ border-left:4px solid #168de0;
+}
+.detail span{display:block;color:#9bb5cc;font-size:12px;margin-bottom:5px}
+.detail strong{font-size:16px;overflow-wrap:anywhere}
+.action-button{
+ display:block;text-align:center;text-decoration:none;
+ padding:14px;margin:10px 0;border-radius:9px;
+ background:#168de0;color:white;font-weight:bold;
+}
+.emergency{
+ background:#a82020;
+}
+.footer{text-align:center;color:#819bb2;font-size:12px;margin-top:22px}
 </style>
 </head>
+
 <body>
 <main>
-<h1>WOLVEX RESCUE</h1>
-<p class="small" style="text-align:center">Your Safety, Our Priority</p>
+
+<header>
+ <div class="logo">WOLVEX RESCUE</div>
+ <p class="tagline">Your Safety, Our Priority</p>
+</header>
 
 <section id="auth" class="card">
-<h2>Owner Account</h2>
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
-<button onclick="signup()">Create Account</button>
-<button onclick="login()">Login</button>
-<p id="authMsg" class="small"></p>
+ <h2>Owner Account</h2>
+ <input id="email" type="email" placeholder="Email address">
+ <input id="password" type="password" placeholder="Password">
+ <button onclick="signup()">Create Account</button>
+ <button onclick="login()">Login</button>
+ <p id="authMsg" class="small"></p>
 </section>
 
 <section id="dashboard" class="card hidden">
-<h2>Vehicle Registration</h2>
-<p id="welcome" class="small"></p>
-<input id="vehicle" placeholder="Vehicle Number">
-<input id="owner" placeholder="Owner Name">
-<input id="phone" placeholder="Owner Phone">
-<input id="contact" placeholder="Emergency Contact Number">
-<input id="location" placeholder="City or Location">
-<button onclick="registerVehicle()">Register Vehicle & Create QR</button>
-<div id="result"></div>
-<button onclick="logout()">Logout</button>
+ <h2>Register Your Vehicle</h2>
+ <p id="welcome" class="small"></p>
+
+ <input id="vehicle" placeholder="Vehicle Number">
+ <input id="owner" placeholder="Owner Name">
+ <input id="phone" placeholder="Owner Phone">
+ <input id="contact" placeholder="Emergency Contact Number">
+ <input id="location" placeholder="City or Location">
+
+ <button onclick="registerVehicle()">Register Vehicle & Create QR</button>
+ <div id="result"></div>
+ <button onclick="logout()">Logout</button>
 </section>
 
 <section id="publicProfile" class="card hidden">
-<h2>Emergency Vehicle Profile</h2>
-<div id="profile"></div>
+ <div id="profile"></div>
 </section>
+
+<div class="footer">© Wolvex Rescue | Emergency Vehicle Safety</div>
 </main>
 
 <script>
@@ -170,7 +237,9 @@ async function registerVehicle(){
  }).select().single();
 
  if(error){
-  $("result").textContent="Vehicle error: "+error.message;
+  $("result").textContent=error.code==="23505"
+   ?"This vehicle number is already registered!"
+   :"Vehicle error: "+error.message;
   return;
  }
 
@@ -200,6 +269,7 @@ async function loadPublicProfile(){
   $("profile").textContent="Database error: "+error.message;
   return;
  }
+
  if(!data){
   $("profile").textContent="No profile found for this vehicle.";
   return;
@@ -211,19 +281,38 @@ async function loadPublicProfile(){
   encodeURIComponent(data.location||"");
 
  $("profile").innerHTML=`
-  <p>Vehicle: ${safe(data.vehicle_number)}</p>
-  <p>Owner: ${safe(data.owner_name)}</p>
-  <p>${safe(data.emergency_message)}</p>
-  <p>Location: ${safe(data.location)}</p>
+  <div class="profile-top">
+   <div style="font-size:35px">🚘</div>
+   <h2>Emergency Vehicle Profile</h2>
+   <div class="vehicle-number">${safe(data.vehicle_number)}</div>
+  </div>
+
+  <div class="detail">
+   <span>VEHICLE OWNER</span>
+   <strong>${safe(data.owner_name)}</strong>
+  </div>
+
+  <div class="detail">
+   <span>LOCATION</span>
+   <strong>${safe(data.location)}</strong>
+  </div>
+
+  <div class="detail">
+   <span>EMERGENCY MESSAGE</span>
+   <strong>${safe(data.emergency_message)}</strong>
+  </div>
+
   ${phone?`
-   <a href="tel:${phone}"><button>Call Owner</button></a>
-   <a href="sms:${phone}"><button>Send SMS</button></a>
-   <a target="_blank" href="https://wa.me/${phone}"><button>WhatsApp Owner</button></a>
+   <a class="action-button" href="tel:${phone}">📞 Call Owner</a>
+   <a class="action-button" href="sms:${phone}">✉ Send SMS</a>
+   <a class="action-button" target="_blank" href="https://wa.me/${phone}">WhatsApp Owner</a>
   `:""}
+
   ${emergency?`
-   <a href="tel:${emergency}"><button>Call Emergency Contact</button></a>
+   <a class="action-button emergency" href="tel:${emergency}">🚨 Call Emergency Contact</a>
   `:""}
-  <a target="_blank" href="${maps}"><button>Open Google Maps</button></a>
+
+  <a class="action-button" target="_blank" href="${maps}">📍 Open Google Maps</a>
  `;
 }
 
