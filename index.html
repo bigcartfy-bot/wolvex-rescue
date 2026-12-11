@@ -108,26 +108,7 @@ async function registerVehicle(){
   location:$("location").value.trim()
  }).select().single();
 
- if(error){alert("Vehicle error: "+error.message);return;}
-
- const {error:profileError}=await db.from("vehicle_public_profiles").insert({
-  vehicle_id:vehicle.id,
-  vehicle_number:vehicleNumber,
-  owner_name:ownerName,
-  phone:$("phone").value.trim(),
-  emergency_contact:$("contact").value.trim(),
-  emergency_message:"Please contact the vehicle owner or emergency contact.",
-  location:$("location").value.trim()
- });
-
- if(profileError){alert("Profile error: "+profileError.message);return;}
-
- const qrLink=location.origin+location.pathname+"?id="+vehicle.id;
- $("result").innerHTML="<h3>Your QR Code</h3><div id='qr'></div><p class='small'>Save or print this QR code.</p><a target='_blank' href='"+qrLink+"'>Open emergency profile</a>";
- new QRCode($("qr"),{text:qrLink,width:200,height:200});
-}
-
-async function loadPublicProfile(){
+vehicle_public_profilesfile(){
  const id=new URLSearchParams(location.search).get("id");
  if(!id)return;
  $("auth").classList.add("hidden");
@@ -138,7 +119,7 @@ async function loadPublicProfile(){
   .select("vehicle_number,owner_name,phone,emergency_contact,location,emergency_message")
   .eq("vehicle_id",id).maybeSingle();
 
- if(error||!data){$("profile").textContent="Emergency profile not found.";return;}
+ if(error){  $("profile").textContent="Database error: "+error.message;  return; } if(!data){  $("profile").textContent="No profile found for vehicle ID: "+id;  return; }
 
  const phone=(data.phone||"").replace(/\D/g,"");
  const emergency=(data.emergency_contact||"").replace(/\D/g,"");
