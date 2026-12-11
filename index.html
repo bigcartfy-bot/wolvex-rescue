@@ -405,7 +405,7 @@ function safe(value){
  if(session)await showDashboard();
 })();
  
- function setLanguage(lang){
+function setLanguage(lang){
  localStorage.setItem("wolvexLanguage",lang);
 
  const translations={
@@ -421,10 +421,18 @@ function safe(value){
    owner:"Owner Name",
    phone:"Owner Phone",
    contact:"Emergency Contact Number",
-   location:"City or Location"
+   location:"City or Location",
+   ownerPhoto:"Owner Photo (Optional)",
+   cnicPhoto:"CNIC Photo (Optional - Private)",
+   registerBtn:"Register Vehicle & Create QR",
+   myVehicles:"My Registered Vehicles",
+   download:"Download QR Code",
+   print:"Print Emergency QR Sticker",
+   open:"Open Emergency Profile",
+   logout:"Logout"
   },
   ur:{
-   tagline:"Aapki Hifazat Hamari Zimmedari",
+   tagline:"آپ کی حفاظت، ہماری ذمہ داری",
    account:"مالک کا اکاؤنٹ",
    email:"ای میل ایڈریس",
    password:"پاس ورڈ",
@@ -435,7 +443,15 @@ function safe(value){
    owner:"مالک کا نام",
    phone:"مالک کا فون",
    contact:"ایمرجنسی رابطہ نمبر",
-   location:"شہر یا مقام"
+   location:"شہر یا مقام",
+   ownerPhoto:"مالک کی تصویر (اختیاری)",
+   cnicPhoto:"شناختی کارڈ کی تصویر (نجی)",
+   registerBtn:"گاڑی رجسٹر کریں اور QR بنائیں",
+   myVehicles:"میری رجسٹرڈ گاڑیاں",
+   download:"QR کوڈ ڈاؤن لوڈ کریں",
+   print:"ایمرجنسی QR اسٹیکر پرنٹ کریں",
+   open:"ایمرجنسی پروفائل کھولیں",
+   logout:"لاگ آؤٹ"
   }
  };
 
@@ -445,7 +461,7 @@ function safe(value){
  document.querySelector("#auth h2").textContent=t.account;
  $("email").placeholder=t.email;
  $("password").placeholder=t.password;
- document.querySelector("#auth button").textContent=t.signup;
+ document.querySelectorAll("#auth button")[0].textContent=t.signup;
  document.querySelectorAll("#auth button")[1].textContent=t.login;
  document.querySelector("#dashboard h2").textContent=t.register;
  $("vehicle").placeholder=t.vehicle;
@@ -453,6 +469,10 @@ function safe(value){
  $("phone").placeholder=t.phone;
  $("contact").placeholder=t.contact;
  $("location").placeholder=t.location;
+
+ document.querySelector("label[for='ownerPhoto']")?.replaceChildren(t.ownerPhoto);
+ document.querySelector("label[for='cnicPhoto']")?.replaceChildren(t.cnicPhoto);
+ document.querySelector("#dashboard button[onclick='registerVehicle()']").textContent=t.registerBtn;
 }
 
 window.addEventListener("DOMContentLoaded",()=>{
