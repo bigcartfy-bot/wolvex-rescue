@@ -190,7 +190,18 @@ async function showDashboard(){
   });
  });
 }
+const qrCanvas = $("savedqr"+vehicle.id).querySelector("canvas");
 
+const downloadBtn = document.createElement("button");
+downloadBtn.textContent = "Download QR Code";
+downloadBtn.onclick = function(){
+ const link = document.createElement("a");
+ link.download = vehicle.vehicle_number + "-Wolvex-QR.png";
+ link.href = qrCanvas.toDataURL("image/png");
+ link.click();
+};
+
+$("savedqr"+vehicle.id).appendChild(downloadBtn);
 async function logout(){
  await db.auth.signOut();
  location.reload();
