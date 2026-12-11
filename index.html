@@ -81,13 +81,15 @@ a{color:#54c4ff}
 }
 .footer{text-align:center;color:#819bb2;font-size:12px;margin-top:22px}
 </style>
-</head>
-
-<body>
-<main>
 
 <header>
  <div class="logo">WOLVEX RESCUE</div>
+
+ <div style="text-align:right;margin:10px">
+  <button onclick="setLanguage('en')">English</button>
+  <button onclick="setLanguage('ur')">اردو</button>
+ </div>
+
  <p class="tagline">Your Safety, Our Priority</p>
 </header>
 
@@ -402,6 +404,60 @@ function safe(value){
  const {data:{session}}=await db.auth.getSession();
  if(session)await showDashboard();
 })();
+ 
+ function setLanguage(lang){
+ localStorage.setItem("wolvexLanguage",lang);
+
+ const translations={
+  en:{
+   tagline:"Your Safety, Our Priority",
+   account:"Owner Account",
+   email:"Email address",
+   password:"Password",
+   signup:"Create Account",
+   login:"Login",
+   register:"Register Your Vehicle",
+   vehicle:"Vehicle Number",
+   owner:"Owner Name",
+   phone:"Owner Phone",
+   contact:"Emergency Contact Number",
+   location:"City or Location"
+  },
+  ur:{
+   tagline:"Aapki Hifazat Hamari Zimmedari",
+   account:"مالک کا اکاؤنٹ",
+   email:"ای میل ایڈریس",
+   password:"پاس ورڈ",
+   signup:"اکاؤنٹ بنائیں",
+   login:"لاگ اِن",
+   register:"اپنی گاڑی رجسٹر کریں",
+   vehicle:"گاڑی نمبر",
+   owner:"مالک کا نام",
+   phone:"مالک کا فون",
+   contact:"ایمرجنسی رابطہ نمبر",
+   location:"شہر یا مقام"
+  }
+ };
+
+ const t=translations[lang]||translations.en;
+
+ document.querySelector(".tagline").textContent=t.tagline;
+ document.querySelector("#auth h2").textContent=t.account;
+ $("email").placeholder=t.email;
+ $("password").placeholder=t.password;
+ document.querySelector("#auth button").textContent=t.signup;
+ document.querySelectorAll("#auth button")[1].textContent=t.login;
+ document.querySelector("#dashboard h2").textContent=t.register;
+ $("vehicle").placeholder=t.vehicle;
+ $("owner").placeholder=t.owner;
+ $("phone").placeholder=t.phone;
+ $("contact").placeholder=t.contact;
+ $("location").placeholder=t.location;
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+ setLanguage(localStorage.getItem("wolvexLanguage")||"en");
+});
 </script>
 </body>
 </html>
