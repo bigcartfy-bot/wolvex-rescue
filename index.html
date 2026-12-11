@@ -173,7 +173,7 @@ async function showDashboard(){
 
  $("result").innerHTML="<h3>My Registered Vehicles</h3>";
 
- vehicles.forEach(vehicle=>{
+vehicles.forEach(vehicle=>{
   const url=location.origin+location.pathname+"?id="+vehicle.id;
 
   $("result").innerHTML+=`
@@ -188,20 +188,21 @@ async function showDashboard(){
   new QRCode($("savedqr"+vehicle.id),{
    text:url,width:180,height:180
   });
+
+  const qrCanvas=$("savedqr"+vehicle.id).querySelector("canvas");
+  const downloadBtn=document.createElement("button");
+  downloadBtn.textContent="Download QR Code";
+  downloadBtn.onclick=function(){
+   const link=document.createElement("a");
+   link.download=vehicle.vehicle_number+"-Wolvex-QR.png";
+   link.href=qrCanvas.toDataURL("image/png");
+   link.click();
+  };
+  $("savedqr"+vehicle.id).appendChild(downloadBtn);
  });
 }
-const qrCanvas = $("savedqr"+vehicle.id).querySelector("canvas");
 
-const downloadBtn = document.createElement("button");
-downloadBtn.textContent = "Download QR Code";
-downloadBtn.onclick = function(){
- const link = document.createElement("a");
- link.download = vehicle.vehicle_number + "-Wolvex-QR.png";
- link.href = qrCanvas.toDataURL("image/png");
- link.click();
-};
 
-$("savedqr"+vehicle.id).appendChild(downloadBtn);
 async function logout(){
  await db.auth.signOut();
  location.reload();
