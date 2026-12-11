@@ -109,7 +109,11 @@ a{color:#54c4ff}
  <input id="phone" placeholder="Owner Phone">
  <input id="contact" placeholder="Emergency Contact Number">
  <input id="location" placeholder="City or Location">
+<label>Owner Photo (Optional)</label>
+<input id="ownerPhoto" type="file" accept="image/*">
 
+<label>CNIC Photo (Optional - Private)</label>
+<input id="cnicPhoto" type="file" accept="image/*">
  <button onclick="registerVehicle()">Register Vehicle & Create QR</button>
  <div id="result"></div>
  <button onclick="logout()">Logout</button>
@@ -245,7 +249,8 @@ async function registerVehicle(){
 
  const vehicleNumber=$("vehicle").value.trim().toUpperCase();
  const ownerName=$("owner").value.trim();
-
+const ownerPhotoFile=$("ownerPhoto")?.files[0];
+const cnicPhotoFile=$("cnicPhoto")?.files[0];
  if(!vehicleNumber||!ownerName){
   alert("Vehicle number and owner name are required");
   return;
@@ -267,7 +272,8 @@ async function registerVehicle(){
   return;
  }
 
- const {data:vehicle,error}=await db.from("vehicles").insert({
+
+const {data:vehicle,error}=await db.from("vehicles").insert({
   owner_id:user.id,
   vehicle_number:vehicleNumber,
   owner_name:ownerName,
@@ -282,6 +288,25 @@ async function registerVehicle(){
    :"Vehicle error: "+error.message;
   return;
  }
+
+if(ownerPhotoFile){
+ const photoPath=user.id+"/"+Date.now()+"-owner";
+ const {error:photoError}=await db.storage.from("owner-photos")
+  .upload(photoPath,ownerPhotoFile);
+ if(photoError){alert(photoError.message);return;}
+ const {data:photoUrl}=db.storage.from("owner-photos").getPublicUrl(photoPath);
+ await db.from("vehicles").update({owner_photo_url:photoUrl.publicUrl}).eq("id",vehicle.id);
+ await db.from("vehicle_public_profiles").update({owner_photo_url:photoUrl.publicUrl}).eq("id",vehicle.id);
+}
+
+if(cnicPhotoFile){
+ const cnicPath=user.id+"/"+Date.now()+"-cnic";
+ const {error:cnicError}=await db.storage.from("owner-cnic")
+  .upload(cnicPath,cnicPhotoFile);
+ if(cnicError){alert(cnicError.message);return;}
+ await db.from("vehicles").update({cnic_path:cnicPath}).eq("id",vehicle.id);
+}
+
 
  $("vehicle").value="";
  $("owner").value="";
@@ -302,7 +327,7 @@ async function loadPublicProfile(){
  $("publicProfile").classList.remove("hidden");
 
  const {data,error}=await db.from("vehicle_public_profiles")
-  .select("vehicle_number,owner_name,phone,emergency_contact,location,emergency_message")
+  .select("vehicle_number,owner_name,phone,emergency_contact,location,emergency_message,owner_photo_url")
   .eq("vehicle_id",id).maybeSingle();
 
  if(error){
@@ -326,7 +351,13 @@ async function loadPublicProfile(){
    <h2>Emergency Vehicle Profile</h2>
    <div class="vehicle-number">${safe(data.vehicle_number)}</div>
   </div>
-
+  ${data.owner_photo_url?`
+   <div style="text-align:center;margin:15px">
+    <img src="${safe(data.owner_photo_url)}"
+     alt="Owner Photo"
+     style="width:130px;height:130px;object-fit:cover;border-radius:50%">
+   </div>
+  `:""}
   <div class="detail">
    <span>VEHICLE OWNER</span>
    <strong>${safe(data.owner_name)}</strong>
