@@ -1,11 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wolvex Rescue</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
 body{font-family:Arial;background:#071426;color:white;margin:0;padding:20px}
 main{max-width:650px;margin:30px auto}
@@ -18,32 +21,44 @@ button{background:#168de0;color:white;border:0;font-weight:bold;cursor:pointer}
 #qr{background:white;padding:12px;width:max-content;margin:15px auto}
 a{color:#54c4ff}
 .hidden{display:none}
+.vehicle-card{border:1px solid #456;padding:15px;margin:12px 0;border-radius:8px}
+.saved-qr{background:white;padding:10px;width:max-content;margin:12px auto}
 </style>
 </head>
+
 <body>
 <main>
+
 <h1>WOLVEX RESCUE</h1>
 <p class="small" style="text-align:center">Your Safety, Our Priority</p>
 
 <section id="auth" class="card">
 <h2>Owner Account</h2>
+
 <input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
+
 <button onclick="signup()">Create Account</button>
 <button onclick="login()">Login</button>
+
 <p id="authMsg" class="small"></p>
 </section>
 
 <section id="dashboard" class="card hidden">
 <h2>Vehicle Registration</h2>
+
 <p id="welcome" class="small"></p>
+
 <input id="vehicle" placeholder="Vehicle Number">
 <input id="owner" placeholder="Owner Name">
 <input id="phone" placeholder="Owner Phone">
 <input id="contact" placeholder="Emergency Contact Number">
 <input id="location" placeholder="City or Location">
+
 <button onclick="registerVehicle()">Register Vehicle & Create QR</button>
+
 <div id="result"></div>
+
 <button onclick="logout()">Logout</button>
 </section>
 
@@ -51,11 +66,13 @@ a{color:#54c4ff}
 <h2>Emergency Vehicle Profile</h2>
 <div id="profile"></div>
 </section>
+
 </main>
 
 <script>
 const SUPABASE_URL = "https://ieglxyhhxnwqjuhogkoy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_zmmvyVbATJsI4yyNKEs3xQ_rVu-kNj1";
+
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
@@ -65,8 +82,10 @@ async function signup(){
   email:$("email").value,
   password:$("password").value
  });
- $("authMsg").textContent=error ? error.message :
- "Account created. Check your email if confirmation is required, then login.";
+
+ $("authMsg").textContent=error
+  ? error.message
+  : "Account created. Check your email if confirmation is required, then login.";
 }
 
 async function login(){
@@ -74,16 +93,61 @@ async function login(){
   email:$("email").value,
   password:$("password").value
  });
- if(error){$("authMsg").textContent=error.message;return;}
- showDashboard();
+
+ if(error){
+  $("authMsg").textContent=error.message;
+  return;
+ }
+
+ await showDashboard();
 }
 
-   const {data}=await db.auth.getUser();  if(!data.user)return;   $("auth").classList.add("hidden");  $("dashboard").classList.remove("hidden");  $("welcome").textContent="Logged in: "+data.user.email;   const {data:vehicles,error}=await db   .from("vehicles")   .select("id,vehicle_number,owner_name")   .eq("owner_id",data.user.id);   if(error){   $("result").textContent="Error: "+error.message;   return;  }   if(!vehicles.length){   $("result").textContent="No registered vehicles yet.";   return;  }   $("result").innerHTML="<h3>My Registered Vehicles</h3>";   vehicles.forEach(vehicle=>{   const url=location.origin+location.pathname+"?id="+vehicle.id;    $("result").innerHTML+=`    <div style="border:1px solid #ccc;padding:15px;margin:10px 0">     <h3>${safe(vehicle.vehicle_number)}</h3>     <p>${safe(vehicle.owner_name)}</p>     <div id="savedqr${vehicle.id}"></div>     <a href="${url}" target="_blank">Open Profile</a>    </div>   `;    new QRCode(document.getElementById("savedqr"+vehicle.id),{    text:url,    width:180,    height:180   });  }); }
+async function showDashboard(){
  const {data}=await db.auth.getUser();
+
  if(!data.user)return;
+
  $("auth").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
  $("welcome").textContent="Logged in: "+data.user.email;
+
+ $("result").textContent="Loading your vehicles...";
+
+ const {data:vehicles,error}=await db
+  .from("vehicles")
+  .select("id,vehicle_number,owner_name")
+  .eq("owner_id",data.user.id);
+
+ if(error){
+  $("result").textContent="Error: "+error.message;
+  return;
+ }
+
+ if(!vehicles.length){
+  $("result").textContent="No registered vehicles yet.";
+  return;
+ }
+
+ $("result").innerHTML="<h3>My Registered Vehicles</h3>";
+
+ vehicles.forEach(vehicle=>{
+  const url=location.origin+location.pathname+"?id="+vehicle.id;
+
+  $("result").innerHTML+=`
+   <div class="vehicle-card">
+    <h3>${safe(vehicle.vehicle_number)}</h3>
+    <p>${safe(vehicle.owner_name)}</p>
+    <div class="saved-qr" id="savedqr${vehicle.id}"></div>
+    <a href="${url}" target="_blank">Open Emergency Profile</a>
+   </div>
+  `;
+
+  new QRCode($("savedqr"+vehicle.id),{
+   text:url,
+   width:180,
+   height:180
+  });
+ });
 }
 
 async function logout(){
@@ -93,11 +157,19 @@ async function logout(){
 
 async function registerVehicle(){
  const {data:{user}}=await db.auth.getUser();
- if(!user){alert("Please login first");return;}
+
+ if(!user){
+  alert("Please login first");
+  return;
+ }
 
  const vehicleNumber=$("vehicle").value.trim();
  const ownerName=$("owner").value.trim();
- if(!vehicleNumber||!ownerName){alert("Vehicle number and owner name are required");return;}
+
+ if(!vehicleNumber||!ownerName){
+  alert("Vehicle number and owner name are required");
+  return;
+ }
 
  const {data:vehicle,error}=await db.from("vehicles").insert({
   owner_id:user.id,
@@ -108,47 +180,103 @@ async function registerVehicle(){
   location:$("location").value.trim()
  }).select().single();
 
- if(error){   $("result").textContent="Vehicle error: "+error.message;   return;  }   const profileUrl=location.origin+location.pathname+"?id="+vehicle.id;   $("result").innerHTML="<h3>Your QR Code</h3><div id='qr'></div>";   new QRCode($("qr"),{   text:profileUrl,   width:220,   height:220  });   $("result").innerHTML +=   "<button onclick='window.print()'>Print QR Code</button>"; }  async function loadPublicProfile(){
+ if(error){
+  $("result").textContent="Vehicle error: "+error.message;
+  return;
+ }
+
+ alert("Vehicle registered successfully!");
+
+ $("vehicle").value="";
+ $("owner").value="";
+ $("phone").value="";
+ $("contact").value="";
+ $("location").value="";
+
+ await showDashboard();
+}
+
+async function loadPublicProfile(){
  const id=new URLSearchParams(location.search).get("id");
+
  if(!id)return;
+
  $("auth").classList.add("hidden");
  $("dashboard").classList.add("hidden");
  $("publicProfile").classList.remove("hidden");
 
  const {data,error}=await db.from("vehicle_public_profiles")
   .select("vehicle_number,owner_name,phone,emergency_contact,location,emergency_message")
-  .eq("vehicle_id",id).maybeSingle();
+  .eq("vehicle_id",id)
+  .maybeSingle();
 
- if(error){  $("profile").textContent="Database error: "+error.message;  return; } if(!data){  $("profile").textContent="No profile found for vehicle ID: "+id;  return; }
+ if(error){
+  $("profile").textContent="Database error: "+error.message;
+  return;
+ }
+
+ if(!data){
+  $("profile").textContent="No profile found for this vehicle.";
+  return;
+ }
 
  const phone=(data.phone||"").replace(/\D/g,"");
  const emergency=(data.emergency_contact||"").replace(/\D/g,"");
- const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(data.location||"");
+
+ const maps="https://www.google.com/maps/search/?api=1&query="+
+  encodeURIComponent(data.location||"");
 
  $("profile").innerHTML=`
- <p>Vehicle: ${safe(data.vehicle_number)}</p>
- <p>Owner: ${safe(data.owner_name)}</p>
- <p>${safe(data.emergency_message)}</p>
- <p>Location: ${safe(data.location)}</p>
- ${phone?`<a href="tel:${phone}"><button>Call Owner</button></a>
- <a href="sms:${phone}"><button>Send SMS</button></a>
- <a target="_blank" href="https://wa.me/${phone}"><button>WhatsApp Owner</button></a>`:""}
- ${emergency?`<a href="tel:${emergency}"><button>Call Emergency Contact</button></a>`:""}
- <a target="_blank" href="${maps}"><button>Open Google Maps</button></a>`;
+  <p>Vehicle: ${safe(data.vehicle_number)}</p>
+  <p>Owner: ${safe(data.owner_name)}</p>
+  <p>${safe(data.emergency_message)}</p>
+  <p>Location: ${safe(data.location)}</p>
+
+  ${phone?`
+   <a href="tel:${phone}"><button>Call Owner</button></a>
+   <a href="sms:${phone}"><button>Send SMS</button></a>
+   <a target="_blank" href="https://wa.me/${phone}">
+    <button>WhatsApp Owner</button>
+   </a>
+  `:""}
+
+  ${emergency?`
+   <a href="tel:${emergency}">
+    <button>Call Emergency Contact</button>
+   </a>
+  `:""}
+
+  <a target="_blank" href="${maps}">
+   <button>Open Google Maps</button>
+  </a>
+ `;
 }
 
 function safe(value){
  return String(value||"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
 (async()=>{
  const id=new URLSearchParams(location.search).get("id");
- if(id){await loadPublicProfile();return;}
+
+ if(id){
+  await loadPublicProfile();
+  return;
+ }
+
  const {data:{session}}=await db.auth.getSession();
- if(session)showDashboard();
+
+ if(session){
+  await showDashboard();
+ }
 })();
 </script>
+
 </body>
 </html>
