@@ -198,7 +198,35 @@ vehicles.forEach(vehicle=>{
    link.href=qrCanvas.toDataURL("image/png");
    link.click();
   };
-  $("savedqr"+vehicle.id).appendChild(downloadBtn);
+  $("savedqr"+vehicle.id).appendChild(downloadBtn);const stickerBtn=document.createElement("button");
+stickerBtn.textContent="Print Emergency QR Sticker";
+stickerBtn.onclick=function(){
+ const printWindow=window.open("","_blank");
+ printWindow.document.write(`
+  <html>
+  <head>
+   <title>Wolvex Rescue Sticker</title>
+   <style>
+    body{text-align:center;font-family:Arial;padding:25px}
+    h1{color:#087fc5}
+    img{width:220px;height:220px}
+    h2{font-size:25px}
+    p{font-weight:bold}
+   </style>
+  </head>
+  <body>
+   <h1>WOLVEX RESCUE</h1>
+   <h2>SCAN FOR EMERGENCY</h2>
+   <img src="${qrCanvas.toDataURL("image/png")}">
+   <h2>${safe(vehicle.vehicle_number)}</h2>
+   <p>Your Safety, Our Priority</p>
+   <script>window.onload=function(){window.print()}<\/script>
+  </body>
+  </html>
+ `);
+ printWindow.document.close();
+};
+$("savedqr"+vehicle.id).appendChild(stickerBtn);
  });
 }
 
