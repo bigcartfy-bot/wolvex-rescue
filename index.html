@@ -14,37 +14,54 @@ body{
  font-family:Arial,sans-serif;
  background:#071426;color:white;
 }
-main{max-width:650px;margin:25px auto}
+main{  max-width:1200px;  margin:25px auto;  padding:0 15px; }
 header{text-align:center;margin-bottom:25px}
 .logo{
  display:inline-block;
- background:#102d49;
- border:2px solid #168de0;
- padding:12px 20px;border-radius:14px;
- color:#35b9ff;font-size:24px;font-weight:bold;
+ background:#ffffff;
+ border:2px solid #d92332;
+ padding:12px 24px;
+ border-radius:10px;
+ color:#d92332;
+ font-size:28px;
+ font-weight:bold;
+ letter-spacing:1px;
 }
-.tagline{color:#a9c2d8;font-size:14px}
+
+.tagline{
+ color:#555555;
+ font-size:15px;
+}
 .card{
- background:#10253c;padding:22px;
- border:1px solid #244866;
- border-radius:16px;margin:18px 0;
- box-shadow:0 8px 25px #0004;
+ background:#ffffff;
+ padding:22px;
+ border:1px solid #eeeeee;
+ border-radius:16px;
+ margin:18px 0;
+ box-shadow:0 5px 20px #00000010;
 }
-h2{color:#35b9ff;margin-top:0}
+h2{color:#d92332;margin-top:0}
 input,button{
- width:100%;padding:14px;margin:8px 0;
- border-radius:9px;font-size:15px;
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border-radius:9px;
+ font-size:15px;
 }
 input{
- background:#071426;color:white;
- border:1px solid #456;
+ background:#ffffff;
+ color:#171717;
+ border:1px solid #cccccc;
 }
 button{
- background:#168de0;color:white;
- border:0;font-weight:bold;cursor:pointer;
+ background:#d92332;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
 }
-button:hover{background:#0873bd}
-.small{color:#b9cde0;font-size:14px}
+button:hover{background:#b51d2a}
+.small{color:#555555;font-size:14px}
 .hidden{display:none}
 .vehicle-card{
  background:#071426;
@@ -112,7 +129,7 @@ a{color:#54c4ff}
 }
 
 .main-nav a{
- color:white;
+ color:#d92332;
  text-decoration:none;
  font-weight:bold;
 }
@@ -126,18 +143,18 @@ a{color:#54c4ff}
 
 .hero h1{
  font-size:48px;
- color:#20c9ff;
+ color:#d92332;
  line-height:1.15;
 }
 
 .hero p{
- color:#c5d8e8;
+ color:#555555;
  line-height:1.7;
 }
 
 .hero-btn{
  display:inline-block;
- background:#079bd3;
+ background:#d92332;
  color:white;
  padding:15px 25px;
  border-radius:8px;
@@ -147,6 +164,9 @@ a{color:#54c4ff}
 }
 
 @media(max-width:600px){
+ .hero h1{font-size:36px}
+ .main-nav{gap:12px}
+}
  .hero h1{font-size:36px}
  .main-nav{gap:12px}
 }
