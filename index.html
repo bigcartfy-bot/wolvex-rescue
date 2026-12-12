@@ -103,18 +103,80 @@ a{color:#54c4ff}
   color: white;
   font-weight: bold;
 }
+ .main-nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:22px;
+ margin:20px;
+}
+
+.main-nav a{
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+.hero{
+ text-align:center;
+ padding:55px 15px;
+ max-width:800px;
+ margin:auto;
+}
+
+.hero h1{
+ font-size:48px;
+ color:#20c9ff;
+ line-height:1.15;
+}
+
+.hero p{
+ color:#c5d8e8;
+ line-height:1.7;
+}
+
+.hero-btn{
+ display:inline-block;
+ background:#079bd3;
+ color:white;
+ padding:15px 25px;
+ border-radius:8px;
+ text-decoration:none;
+ font-weight:bold;
+ margin:15px;
+}
+
+@media(max-width:600px){
+ .hero h1{font-size:36px}
+ .main-nav{gap:12px}
+}
 </style>
+
 
 <header>
  <div class="logo">WOLVEX RESCUE</div>
 
- <div style="text-align:right;margin:10px">
+ <nav class="main-nav">
+  <a href="#how">How It Works</a>
+  <a href="#why">Why Wolvex</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faqs">FAQs</a>
+ </nav>
+
+ <div style="text-align:center;margin:10px">
   <button onclick="setLanguage('en')">English</button>
   <button onclick="setLanguage('ur')">اردو</button>
  </div>
 
- <p class="tagline">Your Safety, Our Priority</p>
+ <div class="hero">
+  <p class="tagline">YOUR SAFETY, OUR PRIORITY</p>
+  <h1>One Scan Can<br>Save A Life.</h1>
+  <p>A smart emergency QR sticker for bikes and cars in Pakistan. Let anyone alert your family in an emergency.</p>
+  <a href="#auth" class="hero-btn">REGISTER YOUR VEHICLE</a>
+  <p>NO APP NEEDED · URDU & ENGLISH · 24/7 SAFETY</p>
+ </div>
 </header>
+
 
 <section id="auth" class="card">
  <h2>Owner Account</h2>
