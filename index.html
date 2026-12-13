@@ -4,247 +4,241 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wolvex Rescue</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <style>
+:root{--bg:#070d1a;--bg2:#0d1628;--card:#111b30;--line:#1f2c47;--or:#ff6b1a;--fg:#f4f6fb;--mute:#9aa8c2;--lt:#f3f5f9;--ltx:#0b1220}
 *{box-sizing:border-box}
-body{
- margin:0;padding:20px;
- font-family:Arial,sans-serif;
- background:#071426;color:white;
-}
-main{  max-width:1200px;  margin:25px auto;  padding:0 15px; }
-header{text-align:center;margin-bottom:25px}
-.logo{
- display:inline-block;
- background:#ffffff;
- border:2px solid #d92332;
- padding:12px 24px;
- border-radius:10px;
- color:#d92332;
- font-size:28px;
- font-weight:bold;
- letter-spacing:1px;
-}
-
-.tagline{
- color:#555555;
- font-size:15px;
-}
-.card{
- background:#ffffff;
- padding:22px;
- border:1px solid #eeeeee;
- border-radius:16px;
- margin:18px 0;
- box-shadow:0 5px 20px #00000010;
-}
-h2{color:#d92332;margin-top:0}
-input,button{
- width:100%;
- padding:14px;
- margin:8px 0;
- border-radius:9px;
- font-size:15px;
-}
-input{
- background:#ffffff;
- color:#171717;
- border:1px solid #cccccc;
-}
-button{
- background:#d92332;
- color:white;
- border:0;
- font-weight:bold;
- cursor:pointer;
-}
-button:hover{background:#b51d2a}
-.small{color:#555555;font-size:14px}
-.hidden{display:none}
-.vehicle-card{
- background:#071426;
- border:1px solid #456;
- padding:15px;
- margin:12px 0;
- border-radius:12px;
- text-align:center;
-}
-.saved-qr{
- background:white;
- padding:10px;
- width:max-content;
- margin:12px auto;
- display:flex; flex-direction:column;
- justify-content:center;
- align-items:center;
-}
-a{color:#54c4ff}
-.profile-top{
- text-align:center;padding:20px;
- background:linear-gradient(135deg,#073c65,#10253c);
- border-radius:13px;margin-bottom:18px;
-}
-.profile-top h2{font-size:25px;margin:10px 0}
-.vehicle-number{
- font-size:25px;font-weight:bold;color:white;
-}
-.detail{
- background:#071426;padding:14px;
- border-radius:10px;margin:10px 0;
- border-left:4px solid #168de0;
-}
-.detail span{display:block;color:#9bb5cc;font-size:12px;margin-bottom:5px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.ur{font-family:'Noto Nastaliq Urdu',serif}
+.wrap{max-width:1150px;margin:auto;padding:0 20px}
+.hidden{display:none!important}
+nav{position:sticky;top:0;z-index:10;background:#070d1ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px}.logo b{color:var(--or)}
+.links{display:flex;gap:22px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.links{display:none}}
+button,.btn{background:var(--or);color:#fff;border:0;border-radius:12px;font:700 14px Inter,Arial;padding:12px 18px;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{filter:brightness(1.1)}
+.o{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.lang{display:flex;gap:6px;align-items:center}.lang button{padding:8px 12px;font-size:12px}
+.hero{padding:56px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;background:radial-gradient(600px 300px at 80% 20%,#ff6b1a22,transparent)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.tagline{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:0 0 20px}
+h1{margin:0;font-size:clamp(40px,7vw,68px);line-height:1.02;font-weight:800;letter-spacing:-2px}
+h1 span{color:var(--or);display:block}
+.lead{color:var(--mute);font-size:18px;margin:20px 0 24px;max-width:480px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--mute)}
+.chip b{display:block;color:var(--or);font-size:14px;margin-bottom:3px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;position:relative;overflow:hidden}
+.scene .bar{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mute);margin-bottom:8px}
+.scene svg{width:100%;display:block}
+.veh{animation:drive 10s linear infinite}.v2{animation-duration:13s;animation-delay:-4s}.v3{animation-duration:16s;animation-delay:-9s}
+@keyframes drive{from{transform:translateX(-170px)}to{transform:translateX(600px)}}
+.road{stroke-dasharray:18 14;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.5s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.alert{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#0b1220;border:1px solid var(--or);border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700;white-space:nowrap;animation:pop 6s ease-in-out infinite;opacity:0}
+.alert i{color:#3ddc97;font-style:normal}
+@keyframes pop{0%,35%{opacity:0;top:60px}45%,75%{opacity:1;top:44px}85%,100%{opacity:0;top:36px}}
+section.s{padding:70px 0}.light{background:var(--lt);color:var(--ltx)}
+.eyebrow{display:table;margin:0 auto 14px;border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.light .eyebrow{border-color:#dde2ec;background:#fff;color:#555}
+h2.t{text-align:center;font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-1px;text-transform:uppercase;margin:0 auto 12px;max-width:760px}
+.sub{text-align:center;color:var(--mute);max-width:600px;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.light .gc{background:#fff;border-color:#e4e8f0}
+.light .gc p{color:#667}
+.gc h3{font-size:17px;margin:12px 0 8px;text-transform:uppercase}.gc p{color:var(--mute);font-size:14px;margin:0}
+.n{color:var(--or);font:700 15px monospace}
+.ico{width:54px;height:54px;border-radius:14px;background:#0b1220;display:grid;place-items:center;font-size:26px;margin-top:8px}
+.pv{height:120px;border-radius:16px;background:#0b1220;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:16px}
+.disc{width:84px;height:84px;border-radius:50%;border:4px solid #e9e9ee;background:conic-gradient(#222 0 25%,#fff 0 50%,#222 0 75%,#fff 0);box-shadow:0 0 0 3px var(--or)}
+.key{width:50px;height:84px;background:#9aa3b2;border-radius:6px;position:relative}.key:before{content:"";position:absolute;top:-14px;left:16px;width:18px;height:18px;border:3px solid #9aa3b2;border-radius:50%}.key:after{content:"";position:absolute;inset:26px 10px 10px;background:#111}
+.bag{width:70px;height:84px;background:var(--or);border-radius:16px 16px 8px 8px;position:relative}.bag:before{content:"";position:absolute;top:-12px;left:20px;width:30px;height:20px;border:4px solid var(--or);border-bottom:0;border-radius:14px 14px 0 0}.bag:after{content:"";position:absolute;inset:34px 22px 16px;background:#fff}
+.nfc{width:130px;height:82px;border-radius:10px;background:#0b1220;border:1px solid #333;position:relative}.nfc:before{content:"";position:absolute;left:12px;top:14px;width:22px;height:16px;background:#c9a24a;border-radius:3px}.nfc:after{content:"";position:absolute;right:0;top:0;bottom:0;width:8px;background:var(--or);border-radius:0 10px 10px 0}
+.tag{color:var(--or);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.price{font:700 20px monospace;margin:6px 0 10px}
+.card ul,.gc ul{list-style:none;padding:0;margin:12px 0 0;font-size:13px;color:var(--mute)}
+.gc li:before{content:"✓ ";color:#3ddc97}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 auto 12px;max-width:740px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mute);margin:10px 0 0;font-size:14px}
+.card{background:var(--card);padding:26px;border:1px solid var(--line);border-radius:22px;margin:30px auto;max-width:560px}
+.card h2{margin:0 0 10px;font-size:24px}
+.small{color:var(--mute);font-size:14px}
+input{width:100%;padding:13px 14px;margin:7px 0;border-radius:12px;border:1px solid var(--line);font:inherit;background:#0b1220;color:var(--fg)}
+.card button{width:100%;margin:7px 0}
+label{display:block;font-weight:600;font-size:14px;margin-top:10px}
+.vehicle-card{background:#0b1220;border:1px solid var(--line);padding:16px;margin:12px 0;border-radius:16px;text-align:center}
+.vehicle-card a{color:var(--or);font-weight:700}
+.saved-qr{background:#fff;color:#000;padding:10px;width:max-content;max-width:100%;margin:12px auto;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:12px}
+.profile-top{text-align:center;padding:20px;background:linear-gradient(135deg,#ff6b1a,#c2410c);color:#fff;border-radius:16px;margin-bottom:16px}
+.profile-top h2{color:#fff;font-size:22px;margin:8px 0}
+.vehicle-number{font-size:26px;font-weight:800;letter-spacing:2px}
+.detail{background:#0b1220;padding:14px;border-radius:12px;margin:10px 0;border-left:4px solid var(--or)}
+.detail span{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
 .detail strong{font-size:16px;overflow-wrap:anywhere}
-.action-button{
- display:block;text-align:center;text-decoration:none;
- padding:14px;margin:10px 0;border-radius:9px;
- background:#168de0;color:white;font-weight:bold;
-}
-.emergency{
- background:#a82020;
-}
-.footer{text-align:center;color:#819bb2;font-size:12px;margin-top:22px}
- #dashboard input,
-#dashboard label {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  margin: 12px auto;
-  box-sizing: border-box;
-  text-align: center;
-}
-
-#dashboard label {
-  color: white;
-  font-weight: bold;
-}
- .main-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:22px;
- margin:20px;
-}
-
-.main-nav a{
- color:#d92332;
- text-decoration:none;
- font-weight:bold;
-}
-
-.hero{
- text-align:center;
- padding:55px 15px;
- max-width:800px;
- margin:auto;
-}
-
-.hero h1{
- font-size:48px;
- color:#d92332;
- line-height:1.15;
-}
-
-.hero p{
- color:#555555;
- line-height:1.7;
-}
-
-.hero-btn{
- display:inline-block;
- background:#d92332;
- color:white;
- padding:15px 25px;
- border-radius:8px;
- text-decoration:none;
- font-weight:bold;
- margin:15px;
-}
-
-@media(max-width:600px){
- .hero h1{font-size:36px}
- .main-nav{gap:12px}
-}
+.action-button{display:block;text-align:center;padding:14px;margin:10px 0;border-radius:12px;background:#1b2740;color:#fff;font-weight:700}
+.emergency{background:#d62828}
+.footer{text-align:center;color:var(--mute);font-size:12px;padding:30px 0;border-top:1px solid var(--line)}
+.wa{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 16px #0006;z-index:5}
+h1 i{font-style:normal}body.urdu{font-family:"Noto Nastaliq Urdu",serif;line-height:2}body.urdu h1,body.urdu h2.t{letter-spacing:0;text-transform:none;line-height:1.5}body.urdu .gc h3,body.urdu .tagline,body.urdu .eyebrow{text-transform:none;letter-spacing:0}body.urdu .price,body.urdu .n{direction:ltr}
+select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font:inherit;background:#fff;color:#000}.gc.dash{border-style:dashed}.note{text-align:center;color:var(--mute);margin-top:28px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.veh,.road,.ping,.alert{animation:none}.alert{opacity:1}}
 </style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a href="#" class="logo">▣ WOLVEX <b>RESCUE</b></a>
+ <div class="links"><a href="#how" data-ur="کیسے کام کرتا ہے">How it works</a><a href="#products" data-ur="مصنوعات">Products</a><a href="#why" data-ur="وولویکس کیوں">Why Wolvex</a><a href="#faqs" data-ur="سوالات">FAQs</a></div>
+ <div class="lang"><a href="#auth" class="btn" data-ur="لاگ اِن / رجسٹر">Login / Register</a><button class="o" onclick="setLanguage('en')">EN</button><button class="o" onclick="setLanguage('ur')">اردو</button></div>
+</div></nav>
 
-
-<header>
- <div class="logo">WOLVEX RESCUE</div>
-
- <nav class="main-nav">
-  <a href="#how">How It Works</a>
-  <a href="#why">Why Wolvex</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#faqs">FAQs</a>
- </nav>
-
- <div style="text-align:center;margin:10px">
-  <button onclick="setLanguage('en')">English</button>
-  <button onclick="setLanguage('ur')">اردو</button>
+<div id="landing">
+<main class="wrap">
+ <div class="hero">
+  <div>
+   <p class="tagline">Your Safety, Our Priority</p>
+   <h1><i data-ur="ایک اسکین۔">One scan.</i> <span data-ur="گھر والوں کو اطلاع۔">Family alerted.</span></h1>
+   <p class="lead" data-ur="آپ کی بائیک، گاڑی، رکشہ یا اسکول بیگ پر لگا QR اسٹیکر کسی کو بھی آپ کے گھر والوں تک پہنچنے دیتا ہے۔ کوئی ایپ درکار نہیں۔">A QR sticker on your bike, car, rickshaw or school bag lets anyone reach your family when every second matters. No app needed.</p>
+   <p class="ur" style="font-size:22px;margin:0 0 20px">ایک اسکین، گھر والوں کو اطلاع</p>
+   <a href="#auth" class="btn" data-ur="اپنا وولویکس QR بنائیں">Create Your Wolvex QR</a> <a href="#how" class="btn o" data-ur="دیکھیں یہ کیسے کام کرتا ہے">Explore how it works</a>
+   <div class="chips"><div class="chip"><b data-ur="فوری رسائی">Instant access</b><span data-ur="کسی بھی فون کیمرے سے چلتا ہے۔">Works with any phone camera.</span></div><div class="chip"><b data-ur="پرائیویسی پہلے">Privacy first</b><span data-ur="آپ خود طے کرتے ہیں کیا دکھانا ہے۔">You choose what is shown.</span></div></div>
+  </div>
+  <div class="scene">
+   <div class="bar"><span data-ur="● سڑک پر لائیو">● LIVE ON THE ROAD</span><span data-ur="وولویکس موشن">WOLVEX MOTION</span></div>
+   <svg viewBox="0 0 520 280" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line class="road" x1="0" y1="250" x2="520" y2="250" stroke="#2a3a5c" stroke-width="3"/>
+    <g transform="translate(0,222)"><g class="veh v1" stroke="#f4f6fb" stroke-width="3">
+     <circle cx="20" cy="14" r="14"/><circle cx="80" cy="14" r="14"/><path d="M20 14L42-14H66L80 14M42-14L36-30H50"/><circle cx="56" cy="-34" r="8"/><path d="M56-26V-14"/>
+     <rect x="64" y="-6" width="12" height="12" fill="#ff6b1a" stroke="none"/><circle class="ping" cx="70" cy="0" r="7" stroke="#ff6b1a"/></g></g>
+    <g transform="translate(0,222)"><g class="veh v2" stroke="#f4f6fb" stroke-width="3">
+     <circle cx="20" cy="14" r="12"/><circle cx="92" cy="14" r="12"/><path d="M8 4V-30Q8-44 30-44H84Q100-44 104-20V4H34"/><path d="M30-44V-8H72V-44"/>
+     <rect x="76" y="-6" width="12" height="12" fill="#ff6b1a" stroke="none"/><circle class="ping" cx="82" cy="0" r="7" stroke="#ff6b1a"/></g></g>
+    <g transform="translate(0,222)"><g class="veh v3" stroke="#f4f6fb" stroke-width="3">
+     <circle cx="22" cy="14" r="13"/><circle cx="104" cy="14" r="13"/><path d="M6 6V-6Q10-24 34-24L50-44H88L104-24Q122-20 124 0V6H36"/><path d="M52-24H100"/>
+     <rect x="62" y="-14" width="12" height="12" fill="#ff6b1a" stroke="none"/><circle class="ping" cx="68" cy="-8" r="7" stroke="#ff6b1a"/></g></g>
+   </svg>
+   <div class="alert"><i>✓</i> <span data-ur="اسکین ہوا · گھر والوں کو اطلاع">Scan detected · Family alerted</span></div>
+  </div>
  </div>
+</main>
 
- 
-<div class="hero">
-  <p class="tagline">YOUR SAFETY, OUR PRIORITY</p>
-
-  <h1>One Scan Can<br><span>Save A Life.</span></h1>
-
-  <p class="hero-description">
-    Your vehicle's emergency QR sticker can help people alert your family when every second matters.
-  </p>
-
-  <a href="#auth" class="hero-btn">REGISTER YOUR VEHICLE</a>
-
-  <div class="hero-points">
-    <span>✓ No App Needed</span>
-    <span>✓ Urdu & English</span>
-    <span>✓ 24/7 Safety</span>
+<section id="how" class="s light"><div class="wrap">
+ <div class="eyebrow" data-ur="عوامی تحفظ کا نظام">Public safety framework</div><h2 class="t" data-ur="وولویکس کیسے کام کرتا ہے">How Wolvex works</h2>
+ <p class="sub" style="color:#667" data-ur="رجسٹر کرنے سے مدد پہنچنے تک ایک واضح ترتیب۔">A clear sequence from the moment you register to the moment help reaches you.</p>
+ <div class="grid">
+  <div class="gc"><span class="n">01</span><div class="ico">👤</div><h3 data-ur="اپنا پروفائل رجسٹر کریں">Register your profile</h3><p data-ur="ای میل سے اکاؤنٹ بنائیں اور اپنی گاڑی یا خاندان کا فرد شامل کریں۔">Create an account with email and add your vehicle or family member.</p></div>
+  <div class="gc"><span class="n">02</span><div class="ico">📞</div><h3 data-ur="ایمرجنسی رابطے شامل کریں">Add emergency contacts</h3><p data-ur="گھر والے یا قابلِ اعتماد لوگ چنیں جن سے سب سے پہلے رابطہ ہو۔">Choose family or trusted people who should be reached first.</p></div>
+  <div class="gc"><span class="n">03</span><div class="ico">🛡️</div><h3 data-ur="طے کریں کیا دکھانا ہے">Choose what is shown</h3><p data-ur="QR اسکین ہونے پر کون سی معلومات نظر آئیں، یہ آپ طے کرتے ہیں۔">You decide which details appear when someone scans your QR.</p></div>
  </div>
-</div>
-</header>
+</div></section>
+
+<section id="products" class="s"><div class="wrap">
+ <div class="eyebrow" data-ur="اسٹیکر کے سائز">Sticker sizes</div><h2 class="t" data-ur="اپنا سائز خود چنیں">Choose your own size</h2>
+ <p class="sub" data-ur="بیگ، بائیک، کچن یا گاڑی پر لگائیں۔ جو سائز مناسب ہو وہ آپ خود چنتے ہیں۔">Put it on a bag, bike, kitchen shelf or car. You pick the size that fits.</p>
+ <div class="grid">
+  <div class="gc"><div class="pv"><!-- photo: replace with <img src="images/small.jpg"> --><div class="disc" style="width:40px;height:40px"></div></div><h3 data-ur="چھوٹا · 3×3 سینٹی میٹر">Small · 3×3 cm</h3><div class="price" data-ur="قیمت جلد">Price coming soon</div><p data-ur="بیگ، چابیاں، بوتل">Bags, keys, bottles</p></div>
+  <div class="gc"><div class="pv"><div class="disc" style="width:58px;height:58px"></div></div><h3 data-ur="درمیانہ · 5×5 سینٹی میٹر">Medium · 5×5 cm</h3><div class="price" data-ur="قیمت جلد">Price coming soon</div><p data-ur="بائیک، ہیلمٹ، کچن">Bikes, helmets, kitchen</p></div>
+  <div class="gc"><div class="pv"><div class="disc" style="width:84px;height:84px"></div></div><h3 data-ur="بڑا · 8×8 سینٹی میٹر">Large · 8×8 cm</h3><div class="price" data-ur="قیمت جلد">Price coming soon</div><p data-ur="گاڑی، ونڈ شیلڈ، دروازے">Cars, windshields, doors</p></div>
+  <div class="gc dash"><div class="pv"><div style="width:80px;height:80px;border:2px dashed var(--or);border-radius:10px;display:grid;place-items:center;color:var(--or);font-weight:800">?</div></div><h3 data-ur="اپنی مرضی کا سائز">Custom size</h3><div class="price" data-ur="قیمت جلد">Price coming soon</div><p data-ur="2 سے 30 سینٹی میٹر تک کوئی بھی سائز">Any size from 2 to 30 cm</p></div>
+ </div>
+ <p class="note" data-ur="اپنا QR بنائیں، سائز چنیں، ہر پرنٹ کی ادائیگی کریں اور ڈاؤنلوڈ کریں۔">Create your QR, choose a size, pay for each print and download it.</p>
+</div></section>
+
+<section id="why" class="s light"><div class="wrap">
+ <div class="eyebrow" data-ur="وولویکس کیوں">Why Wolvex</div><h2 class="t" data-ur="مشکل ترین لمحے کے لیے بنایا گیا">Built for the worst moment</h2>
+ <div class="grid" style="margin-top:36px">
+  <div class="gc"><div class="ico">🔒</div><h3 data-ur="نجی ڈیٹا">Private data</h3><p data-ur="شناختی کارڈ اور ذاتی فائلیں نجی رہتی ہیں۔">CNIC and personal files stay private.</p></div>
+  <div class="gc"><div class="ico">📱</div><h3 data-ur="ایپ کی ضرورت نہیں">No app needed</h3><p data-ur="کوئی بھی کیمرہ QR اسکین کر سکتا ہے۔">Any camera can scan the QR.</p></div>
+  <div class="gc"><div class="ico">📍</div><h3 data-ur="مقام">Location</h3><p data-ur="مالک کا مقام میپس میں کھولیں۔">Open the owner location in Maps.</p></div>
+  <div class="gc"><div class="ico">🌐</div><h3>اردو + English</h3><p>Switch language anytime.</p></div>
+ </div>
+</div></section>
+
+<section id="faqs" class="s"><div class="wrap">
+ <div class="eyebrow" data-ur="سوالات">FAQs</div><h2 class="t" data-ur="لوگ کیا پوچھتے ہیں">Questions people ask</h2><p class="sub"></p>
+ <details><summary data-ur="کیا مجھے ایپ چاہیے؟">Do I need an app?</summary><p data-ur="نہیں۔ کوئی بھی فون کیمرہ اسٹیکر اسکین کر سکتا ہے۔">No. Any phone camera can scan the sticker.</p></details>
+ <details><summary data-ur="کیا میں ایک سے زیادہ گاڑیاں رجسٹر کر سکتا ہوں؟">Can I register more than one vehicle?</summary><p data-ur="جی ہاں، ڈیش بورڈ سے جتنی چاہیں شامل کریں۔">Yes, add as many as you like from your dashboard.</p></details>
+ <details><summary data-ur="کیا میرا شناختی کارڈ دوسروں کو نظر آتا ہے؟">Is my CNIC visible to others?</summary><p data-ur="نہیں۔ یہ اختیاری ہے اور نجی رکھا جاتا ہے۔">No. It is optional and stored privately.</p></details>
+</div></section>
 
 <section id="auth" class="card">
  <h2>Owner Account</h2>
  <input id="email" type="email" placeholder="Email address">
  <input id="password" type="password" placeholder="Password">
  <button onclick="signup()">Create Account</button>
- <button onclick="login()">Login</button>
+ <button class="o" onclick="login()">Login</button>
  <p id="authMsg" class="small"></p>
 </section>
+</div>
 
+<div class="wrap">
 <section id="dashboard" class="card hidden">
  <h2>Register Your Vehicle</h2>
  <p id="welcome" class="small"></p>
-
  <input id="vehicle" placeholder="Vehicle Number">
  <input id="owner" placeholder="Owner Name">
  <input id="phone" placeholder="Owner Phone">
  <input id="contact" placeholder="Emergency Contact Number">
  <input id="location" placeholder="City or Location">
-<label>Owner Photo (Optional)</label>
-<input id="ownerPhoto" type="file" accept="image/*">
-
-<label>CNIC Photo (Optional - Private)</label>
-<input id="cnicPhoto" type="file" accept="image/*">
+ <label for="ownerPhoto">Owner Photo (Optional)</label>
+ <input id="ownerPhoto" type="file" accept="image/*">
+ <label for="cnicPhoto">CNIC Photo (Optional - Private)</label>
+ <input id="cnicPhoto" type="file" accept="image/*">
  <button onclick="registerVehicle()">Register Vehicle & Create QR</button>
  <div id="result"></div>
- <button onclick="logout()">Logout</button>
+ <button class="o" onclick="logout()">Logout</button>
 </section>
 
 <section id="publicProfile" class="card hidden">
  <div id="profile"></div>
 </section>
+</div>
 
-<div class="footer">© Wolvex Rescue | Emergency Vehicle Safety</div>
-</main>
+<div class="footer" data-ur="© وولویکس ریسکیو | ایمرجنسی گاڑی حفاظت">© Wolvex Rescue | Emergency Vehicle Safety</div>
+<a class="wa" href="https://wa.me/920000000000" aria-label="WhatsApp">💬</a>
 
 <script>
 const SUPABASE_URL="https://ieglxyhhxnwqjuhogkoy.supabase.co";
 const SUPABASE_KEY="sb_publishable_zmmvyVbATJsI4yyNKEs3xQ_rVu-kNj1";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+// ===== Sticker sizes & payment settings (edit prices here later) =====
+const STICKER_SIZES=[
+ {id:"s",label:"Small 3×3 cm",mm:30,price:0},
+ {id:"m",label:"Medium 5×5 cm",mm:50,price:0},
+ {id:"l",label:"Large 8×8 cm",mm:80,price:0},
+ {id:"c",label:"Custom size (cm)",mm:0,price:0}
+];
+const PAYMENT_ENABLED=false; // set true after a payment gateway is connected
+async function payForPrint(vehicle,z,mm){
+ const {data:{user}}=await db.auth.getUser();
+ const {error}=await db.from("print_orders").insert({owner_id:user.id,vehicle_id:vehicle.id,size_mm:mm,amount:z.price,status:"pending"});
+ if(error){alert("Order error: "+error.message);return false;}
+ alert("Order saved as pending. Payment gateway is not connected yet.");
+ return false;
+}
+function printSticker(vehicle,qrCanvas,mm){
+ const w=window.open("","_blank");
+ const fs=Math.max(6,mm/7);
+ w.document.write(`<html><head><title>Wolvex Rescue Sticker</title><style>
+  @page{margin:8mm}body{text-align:center;font-family:Arial;margin:0}
+  .st{display:inline-block;border:.4mm solid #e10600;border-radius:3mm;padding:2mm}
+  h1{color:#e10600;font-size:${fs*1.3}px;margin:1mm 0}h2{font-size:${fs}px;margin:1mm 0}
+  img{width:${mm}mm;height:${mm}mm;display:block;margin:auto}
+ </style></head><body><div class="st"><h1>WOLVEX RESCUE</h1><h2>SCAN FOR EMERGENCY</h2>
+ <img src="${qrCanvas.toDataURL("image/png")}"><h2>${safe(vehicle.vehicle_number)}</h2></div>
+ <script>window.onload=function(){window.print()}<\/script></body></html>`);
+ w.document.close();
+}
+
 
 async function signup(){
  const {error}=await db.auth.signUp({
@@ -320,35 +314,22 @@ vehicles.forEach(vehicle=>{
  $("savedqr"+vehicle.id).style.display="flex";
 $("savedqr"+vehicle.id).style.flexDirection="column";
 $("savedqr"+vehicle.id).style.alignItems="center";
- const stickerBtn=document.createElement("button");
-stickerBtn.textContent="Print Emergency QR Sticker";
-stickerBtn.onclick=function(){
- const printWindow=window.open("","_blank");
- printWindow.document.write(`
-  <html>
-  <head>
-   <title>Wolvex Rescue Sticker</title>
-   <style>
-    body{text-align:center;font-family:Arial;padding:25px}
-    h1{color:#087fc5}
-    img{width:220px;height:220px}
-    h2{font-size:25px}
-    p{font-weight:bold}
-   </style>
-  </head>
-  <body>
-   <h1>WOLVEX RESCUE</h1>
-   <h2>SCAN FOR EMERGENCY</h2>
-   <img src="${qrCanvas.toDataURL("image/png")}">
-   <h2>${safe(vehicle.vehicle_number)}</h2>
-   <p>Your Safety, Our Priority</p>
-   <script>window.onload=function(){window.print()}<\/script>
-  </body>
-  </html>
- `);
- printWindow.document.close();
+ const box=document.createElement("div");box.style.cssText="width:100%";
+const sel=document.createElement("select");
+STICKER_SIZES.forEach(z=>{const o=document.createElement("option");o.value=z.id;o.textContent=z.label+(z.price?" – Rs. "+z.price:"");sel.appendChild(o)});
+const cu=document.createElement("input");cu.type="number";cu.min=2;cu.max=30;cu.step=0.5;cu.placeholder="Size in cm (2–30)";cu.className="hidden";
+sel.onchange=()=>cu.classList.toggle("hidden",sel.value!=="c");
+const stickerBtn=document.createElement("button");
+stickerBtn.textContent=PAYMENT_ENABLED?"Pay & Print Sticker":"Print Emergency QR Sticker";
+stickerBtn.onclick=async function(){
+ const z=STICKER_SIZES.find(x=>x.id===sel.value);
+ let mm=z.mm;
+ if(z.id==="c"){mm=Math.round(parseFloat(cu.value)*10);if(!(mm>=20&&mm<=300)){alert("Enter a size between 2 and 30 cm");return;}}
+ if(PAYMENT_ENABLED){const ok=await payForPrint(vehicle,z,mm);if(!ok)return;}
+ printSticker(vehicle,qrCanvas,mm);
 };
-$("savedqr"+vehicle.id).appendChild(stickerBtn);
+box.append(sel,cu,stickerBtn);
+$("savedqr"+vehicle.id).appendChild(box);
  });
 }
 
@@ -440,6 +421,7 @@ async function loadPublicProfile(){
  const id=new URLSearchParams(location.search).get("id");
  if(!id)return;
 
+ $("landing").classList.add("hidden");
  $("auth").classList.add("hidden");
  $("dashboard").classList.add("hidden");
  $("publicProfile").classList.remove("hidden");
@@ -520,7 +502,7 @@ function safe(value){
  const {data:{session}}=await db.auth.getSession();
  if(session)await showDashboard();
 })();
- 
+
 function setLanguage(lang){
  localStorage.setItem("wolvexLanguage",lang);
 
@@ -594,6 +576,19 @@ function setLanguage(lang){
 window.addEventListener("DOMContentLoaded",()=>{
  setLanguage(localStorage.getItem("wolvexLanguage")||"en");
 });
+
+const DYN={"My Registered Vehicles":"میری رجسٹرڈ گاڑیاں","Download QR Code":"QR کوڈ ڈاؤن لوڈ کریں","Print Emergency QR Sticker":"ایمرجنسی QR اسٹیکر پرنٹ کریں","Open Emergency Profile":"ایمرجنسی پروفائل کھولیں","No registered vehicles yet.":"ابھی کوئی گاڑی رجسٹر نہیں۔","Vehicle registered successfully!":"گاڑی کامیابی سے رجسٹر ہو گئی!","Emergency Vehicle Profile":"ایمرجنسی گاڑی پروفائل","VEHICLE OWNER":"گاڑی کا مالک","LOCATION":"مقام","EMERGENCY MESSAGE":"ایمرجنسی پیغام","📞 Call Owner":"📞 مالک کو کال کریں","✉ Send SMS":"✉ SMS بھیجیں","WhatsApp Owner":"واٹس ایپ پر مالک","🚨 Call Emergency Contact":"🚨 ایمرجنسی رابطے کو کال کریں","📍 Open Google Maps":"📍 گوگل میپس کھولیں","Logout":"لاگ آؤٹ","Pay & Print Sticker":"ادائیگی کریں اور پرنٹ کریں"};
+let busy=false,isUr=false;
+function setText(e,v){if(e.textContent!==v)e.textContent=v}
+function applyLang(){
+ if(busy)return;busy=true;
+ document.querySelectorAll("[data-ur]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;setText(e,isUr?e.dataset.ur:e.dataset.en)});
+ document.querySelectorAll("#result *,#profile *").forEach(e=>{if(e.children.length)return;const k=e.dataset.en||e.textContent.trim();if(DYN[k]){e.dataset.en=k;setText(e,isUr?DYN[k]:k)}});
+ busy=false;
+}
+const _sl=setLanguage;
+setLanguage=function(lang){_sl(lang);isUr=lang==="ur";document.documentElement.lang=lang;document.documentElement.dir=isUr?"rtl":"ltr";document.body.classList.toggle("urdu",isUr);applyLang()};
+["result","profile"].forEach(id=>new MutationObserver(applyLang).observe($(id),{childList:true,subtree:true}));
 </script>
 </body>
 </html>
