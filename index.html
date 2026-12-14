@@ -669,7 +669,8 @@ function loadJoin(){
    let sub=await reg.pushManager.getSubscription();
    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC_KEY)});
    const {error}=await db.functions.invoke("push-subscribe",{body:{token,subscription:sub.toJSON(),label:navigator.userAgent.slice(0,80)}});
-   m.textContent=error?"Could not connect this phone. The invite link may be wrong.":"✅ Done! This phone will now get Wolvex Rescue alerts.";
+   if(error){let msg="Could not connect this phone.";try{const j=await error.context.json();msg+=" ("+(j&&j.error?j.error:error.message)+")";}catch(e){msg+=" ("+(error.message||"unknown error")+")";}m.textContent=msg;return;}
+   m.textContent="✅ Done! This phone will now get Wolvex Rescue alerts.";
   }catch(e){m.textContent="Something went wrong: "+e.message;}
  };
 }
