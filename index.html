@@ -671,8 +671,9 @@ function loadJoin(){
    const reg=await navigator.serviceWorker.register("/sw.js");await navigator.serviceWorker.ready;
    let sub=await reg.pushManager.getSubscription();
    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC_KEY)});
-   const {error}=await db.functions.invoke(FN_SUBSCRIBE,{body:{token,subscription:sub.toJSON(),label:navigator.userAgent.slice(0,80)}});
+   const {data:res,error}=await db.functions.invoke(FN_SUBSCRIBE,{body:{token,subscription:sub.toJSON(),label:navigator.userAgent.slice(0,80)}});
    if(error){let msg="Could not connect this phone.";try{const j=await error.context.json();msg+=" ("+(j&&j.error?j.error:error.message)+")";}catch(e){msg+=" ("+(error.message||"unknown error")+")";}m.textContent=msg;return;}
+   if(!res||!res.ok){m.textContent="The function did not save this phone. It may still have the sample code. Reply: "+JSON.stringify(res).slice(0,150);return;}
    m.textContent="✅ Done! This phone will now get Wolvex Rescue alerts.";
   }catch(e){m.textContent="Something went wrong: "+e.message;}
  };
@@ -685,7 +686,7 @@ async function renderFamily(v){
  const token=inv.data&&inv.data.token;
  const link=token?location.origin+location.pathname+"?join="+token:"";
  const wa="https://wa.me/?text="+encodeURIComponent("Wolvex Rescue family alerts: open this link on your phone and tap Enable alerts. "+link);
- box.innerHTML="<h4 style='margin:14px 0 6px'>Family alerts</h4><p class='small'><span>Phones connected:</span> <b>"+(subs.count||0)+"</b></p>"+
+ box.innerHTML="<h4 style='margin:14px 0 6px'>Family alerts</h4><p class='small'><span>Phones connected:</span> <b>"+(subs.error?"? ("+subs.error.message+")":(subs.count||0))+"</b></p>"+
   (link?`<input readonly id="fl${v.id}" value="${link}"><button id="fc${v.id}">Copy link</button><a class="action-button" target="_blank" href="${wa}">Share on WhatsApp</a>`
        :`<button id="fk${v.id}">Create family invite link</button>`)+
   `<button id="fs${v.id}" style="background:#8f0b12">🚨 Send SOS to family</button><p class="small" id="fm${v.id}"></p>`;
