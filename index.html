@@ -587,9 +587,14 @@ async function loadPublicProfile(){
   }
  }catch(e){}
 
- const {data,error}=await db.from("vehicle_public_profiles")
-  .select("vehicle_number,owner_name,phone,emergency_contact,location,emergency_message,owner_photo_url")
-  .eq("vehicle_id",id).maybeSingle();
+ let {data:rows,error}=await db.rpc("get_public_profile",{p_vehicle_id:Number(id)});
+ let data=rows&&rows[0];
+ if(error){
+  const r=await db.from("vehicle_public_profiles")
+   .select("vehicle_number,owner_name,phone,emergency_contact,location,emergency_message,owner_photo_url")
+   .eq("vehicle_id",id).maybeSingle();
+  data=r.data;error=r.error;
+ }
 
  if(error){
   $("profile").textContent="Database error: "+error.message;
