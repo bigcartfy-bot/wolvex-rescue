@@ -389,6 +389,8 @@ async function login(){
  await showDashboard();
 }
 
+window.login = login;
+
 async function showDashboard(){
  const {data}=await db.auth.getUser();
  if(!data.user)return;
