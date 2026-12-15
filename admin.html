@@ -219,20 +219,107 @@ function renderTable(){
     return;
   }
 
-  // Private CNIC storage paths are intentionally not displayed here.
   const columns = Object.keys(filtered[0]).filter(k => k !== "cnic_path");
 
   el("tableHead").innerHTML =
-    "<tr>" + columns.map(k=>"<th>"+safe(k.replaceAll("_"," "))+"</th>").join("") + "</tr>";
+    "<tr>" +
+    columns.map(k=>"<th>"+safe(k.replaceAll("_"," "))+"</th>").join("") +
+    (currentTab === "vehicles" ? "<th>Actions</th>" : "") +
+    "</tr>";
 
-  el("tableBody").innerHTML = filtered.map(row =>
-    "<tr>" + columns.map(k =>
+  el("tableBody").innerHTML = filtered.map(row => {
+    const cells = columns.map(k =>
       "<td>"+safe(typeof row[k] === "object" && row[k] !== null
         ? JSON.stringify(row[k]) : row[k])+"</td>"
-    ).join("") + "</tr>"
-  ).join("");
+    ).join("");
+
+    const id = Number(row.id);
+
+    const actions = currentTab === "vehicles" && Number.isSafeInteger(id)
+      ? `<td>
+          <button onclick="openVehicleQR(${id})">QR Profile</button>
+          <button class="secondary" onclick="editVehicle(${id})">Edit</button>
+          <button onclick="deleteVehicle(${id})">Delete</button>
+        </td>`
+      : "";
+
+    return "<tr>" + cells + actions + "</tr>";
+  }).join("");
 
   el("status").textContent = "Showing " + filtered.length + " records";
+}
+function openVehicleQR(id){
+  const url = "https://wolvex-rescue.vercel.app/?id=" + encodeURIComponent(id);
+  window.open(url, "_blank", "noopener");
+}
+
+async function editVehicle(id){
+  const vehicle = records.vehicles.find(v => Number(v.id) === id);
+  if(!vehicle) return alert("Vehicle record not found.");
+
+  const vehicle_number = prompt("Vehicle Number:", vehicle.vehicle_number || "");
+  if(vehicle_number === null) return;
+
+  const owner_name = prompt("Owner Name:", vehicle.owner_name || "");
+  if(owner_name === null) return;
+
+  const phone = prompt("Owner Phone:", vehicle.phone || "");
+  if(phone === null) return;
+
+  const emergency_contact = prompt("Emergency Contact:", vehicle.emergency_contact || "");
+  if(emergency_contact === null) return;
+
+  const location = prompt("City / Location:", vehicle.location || "");
+  if(location === null) return;
+
+  if(!vehicle_number.trim() || !owner_name.trim()){
+    alert("Vehicle Number and Owner Name are required.");
+    return;
+  }
+
+  const {error} = await db
+    .from("vehicles")
+    .update({
+      vehicle_number: vehicle_number.trim(),
+      owner_name: owner_name.trim(),
+      phone: phone.trim(),
+      emergency_contact: emergency_contact.trim(),
+      location: location.trim()
+    })
+    .eq("id", id);
+
+  if(error){
+    alert("Update failed: " + error.message);
+    return;
+  }
+
+  alert("Vehicle updated successfully!");
+  await loadData();
+}
+
+async function deleteVehicle(id){
+  const vehicle = records.vehicles.find(v => Number(v.id) === id);
+  if(!vehicle) return alert("Vehicle record not found.");
+
+  const confirmed = confirm(
+    "Are you sure you want to permanently delete vehicle " +
+    vehicle.vehicle_number + "?"
+  );
+
+  if(!confirmed) return;
+
+  const {error} = await db
+    .from("vehicles")
+    .delete()
+    .eq("id", id);
+
+  if(error){
+    alert("Delete failed: " + error.message);
+    return;
+  }
+
+  alert("Vehicle deleted successfully.");
+    await loadData();
 }
 
 async function logout(){
