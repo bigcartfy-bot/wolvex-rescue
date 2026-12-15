@@ -94,9 +94,19 @@ function safe(value){
   }[c]));
 }
 
+
 async function checkAdmin(){
   const {data:{user},error} = await db.auth.getUser();
-  if(error || !user) return false;
+
+  if(error){
+    el("message").textContent = "Login session error: " + error.message;
+    return false;
+  }
+
+  if(!user){
+    el("message").textContent = "No authenticated user found.";
+    return false;
+  }
 
   const {data,error:adminError} = await db
     .from("admin_users")
@@ -104,11 +114,20 @@ async function checkAdmin(){
     .eq("id",user.id)
     .maybeSingle();
 
-  if(adminError || !data) return false;
+  if(adminError){
+    el("message").textContent = "Admin database error: " + adminError.message;
+    return false;
+  }
+
+  if(!data){
+    el("message").textContent = "Admin record not found for: " + user.email;
+    return false;
+  }
 
   el("welcome").textContent = "Logged in as " + user.email;
   return true;
 }
+
 
 async function login(){
   el("message").textContent = "Checking account...";
