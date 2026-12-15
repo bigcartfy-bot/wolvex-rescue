@@ -389,8 +389,6 @@ async function login(){
  await showDashboard();
 }
 
-window.login = login;
-
 async function showDashboard(){
  const {data}=await db.auth.getUser();
  if(!data.user)return;
@@ -561,40 +559,33 @@ if(cnicPhotoFile){
  await showDashboard();
 }
 
+async function loadPublicProfile(){
  const id=new URLSearchParams(location.search).get("id");
+ if(!id)return;
 
  $("landing").classList.add("hidden");
  $("auth").classList.add("hidden");
  $("dashboard").classList.add("hidden");
  $("publicProfile").classList.remove("hidden");
 
-if(!id || !/^\d+$/.test(id)){
- $("profile").textContent="Invalid vehicle QR code.";
- return;
-}
-  const {data:vehicleStatus,error:statusError}=await db
-  .rpc("get_vehicle_status",{p_vehicle_id:Number(id)});
-
- if(statusError){
-  $("profile").textContent="Unable to verify vehicle status. Please try again.";
+ if(!/^\d+$/.test(id)){
+  $("profile").textContent="Invalid vehicle QR code.";
   return;
  }
-
- if(vehicleStatus==="blocked"){
-  $("profile").innerHTML=`
-   <div style="text-align:center;padding:40px 20px">
-    <div style="font-size:55px">🚫</div>
-    <h2>Vehicle Currently Inactive</h2>
-    <p>This vehicle is currently inactive.</p>
-    <p>Please contact Wolvex Rescue support.</p>
-   </div>`;
-  return;
- }
-
- if(vehicleStatus!=="active"){
-  $("profile").textContent="Vehicle not found or status unavailable.";
-  return;
- }
+ // Admin can block a vehicle. If this check itself fails, still show the emergency profile.
+ try{
+  const {data:vehicleStatus,error:statusError}=await db.rpc("get_vehicle_status",{p_vehicle_id:Number(id)});
+  if(!statusError&&vehicleStatus==="blocked"){
+   $("profile").innerHTML=`
+    <div style="text-align:center;padding:40px 20px">
+     <div style="font-size:55px">🚫</div>
+     <h2>Vehicle Currently Inactive</h2>
+     <p>This vehicle is currently inactive.</p>
+     <p>Please contact Wolvex Rescue support.</p>
+    </div>`;
+   return;
+  }
+ }catch(e){}
 
  const {data,error}=await db.from("vehicle_public_profiles")
   .select("vehicle_number,owner_name,phone,emergency_contact,location,emergency_message,owner_photo_url")
@@ -737,13 +728,11 @@ function safe(value){
 
 (async()=>{
  if(new URLSearchParams(location.search).get("join")){loadJoin();return;}
-const id=new URLSearchParams(location.search).get("id");
-
-if(id){
+ const id=new URLSearchParams(location.search).get("id");
+ if(id){
   await loadPublicProfile();
   return;
-}
-
+ }
  const {data:{session}}=await db.auth.getSession();
  if(session)await showDashboard();
 })();
