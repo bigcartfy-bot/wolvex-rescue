@@ -735,11 +735,13 @@ function safe(value){
 
 (async()=>{
  if(new URLSearchParams(location.search).get("join")){loadJoin();return;}
- const id=new URLSearchParams(location.search).get("id"); if(!id || !/^\d+$/.test(id)){  $("profile").textContent="Invalid vehicle QR code.";  return; }
- if(id){
+const id=new URLSearchParams(location.search).get("id");
+
+if(id){
   await loadPublicProfile();
   return;
- }
+}
+
  const {data:{session}}=await db.auth.getSession();
  if(session)await showDashboard();
 })();
