@@ -95,11 +95,12 @@ function safe(value){
 }
 
 
+
 async function checkAdmin(){
   const {data:{user},error} = await db.auth.getUser();
 
   if(error){
-    el("message").textContent = "Login session error: " + error.message;
+    el("message").textContent = "AUTH ERROR: " + error.message;
     return false;
   }
 
@@ -111,16 +112,24 @@ async function checkAdmin(){
   const {data,error:adminError} = await db
     .from("admin_users")
     .select("id,email,role")
+    .eq("email",user.email)
     .eq("id",user.id)
     .maybeSingle();
 
   if(adminError){
-    el("message").textContent = "Admin database error: " + adminError.message;
+    el("message").textContent = "DATABASE ERROR: " + adminError.message;
     return false;
   }
 
   if(!data){
-    el("message").textContent = "Admin record not found for: " + user.email;
+    el("message").textContent =
+      "ADMIN NOT FOUND. Login email: " + user.email +
+      " | Login ID: " + user.id;
+    return false;
+  }
+
+  if(data.role !== "super_admin"){
+    el("message").textContent = "Wrong admin role: " + data.role;
     return false;
   }
 
