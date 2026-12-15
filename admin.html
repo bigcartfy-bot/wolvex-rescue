@@ -1,1 +1,222 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolvex Rescue | Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
+header{background:#111827;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800}.logo span{color:#ef3340}
+button{background:#d71920;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+button.secondary{background:#263449}
+main{max-width:1200px;margin:30px auto;padding:0 16px}
+.panel{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 4px 18px #1118270a}
+h2{margin-top:0}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #d1d5db;border-radius:8px;font-size:15px}
+.login{max-width:420px;margin:70px auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{background:#fff;padding:20px;border:1px solid #e5e7eb;border-radius:12px}
+.stat small{color:#64748b}.stat strong{display:block;font-size:28px;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:#263449}.tabs button.active{background:#d71920}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:600px}
+th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
+th{background:#f8fafc}
+.muted{color:#64748b;font-size:13px}
+#message{color:#d71920;white-space:pre-wrap}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">WOLVEX <span>RESCUE</span> | ADMIN</div>
+  <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+</header>
+
+<main>
+  <section id="loginPanel" class="panel login">
+    <h2>Admin Login</h2>
+    <p class="muted">Authorized Wolvex administrator only.</p>
+    <input id="email" type="email" placeholder="Admin email">
+    <input id="password" type="password" placeholder="Password">
+    <button style="width:100%" onclick="login()">Secure Login</button>
+    <p id="message"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <h2>Dashboard Overview</h2>
+      <p class="muted" id="welcome"></p>
+      <div class="stats">
+        <div class="stat"><small>Registered Vehicles</small><strong id="vehicleCount">—</strong></div>
+        <div class="stat"><small>Public Profiles</small><strong id="profileCount">—</strong></div>
+        <div class="stat"><small>Emergency Alerts</small><strong id="alertCount">—</strong></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button class="active" onclick="showTab('vehicles',this)">Vehicles</button>
+        <button onclick="showTab('profiles',this)">Public Profiles</button>
+        <button onclick="showTab('alerts',this)">Emergency Alerts</button>
+      </div>
+      <input id="search" placeholder="Search displayed records..." oninput="renderTable()">
+      <button class="secondary" onclick="loadData()">Refresh Data</button>
+      <p id="status" class="muted">Loading...</p>
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://ieglxyhhxnwqjuhogkoy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zmmvyVbATJsI4yyNKEs3xQ_rVu-kNj1";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentTab = "vehicles";
+let records = {vehicles:[],profiles:[],alerts:[]};
+
+function el(id){return document.getElementById(id);}
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function checkAdmin(){
+  const {data:{user},error} = await db.auth.getUser();
+  if(error || !user) return false;
+
+  const {data,error:adminError} = await db
+    .from("admin_users")
+    .select("id,email,role")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if(adminError || !data) return false;
+
+  el("welcome").textContent = "Logged in as " + user.email;
+  return true;
+}
+
+async function login(){
+  el("message").textContent = "Checking account...";
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  const {error} = await db.auth.signInWithPassword({email,password});
+  if(error){
+    el("message").textContent = error.message;
+    return;
+  }
+
+  const allowed = await checkAdmin();
+  if(!allowed){
+    await db.auth.signOut();
+    el("message").textContent = "Access denied. This account is not an authorized administrator.";
+    return;
+  }
+
+  el("loginPanel").classList.add("hidden");
+  el("dashboard").classList.remove("hidden");
+  el("logoutBtn").classList.remove("hidden");
+  await loadData();
+}
+
+async function loadData(){
+  el("status").textContent = "Loading records...";
+
+  const tables = [
+    ["vehicles","vehicles"],
+    ["profiles","vehicle_public_profiles"],
+    ["alerts","alerts"]
+  ];
+
+  for(const [key,table] of tables){
+    const {data,error} = await db.from(table).select("*").limit(500);
+    if(error){
+      records[key] = [];
+      console.error(table,error.message);
+      el("status").textContent = "Some data could not load: " + table + " — " + error.message;
+    }else{
+      records[key] = data || [];
+    }
+  }
+
+  el("vehicleCount").textContent = records.vehicles.length;
+  el("profileCount").textContent = records.profiles.length;
+  el("alertCount").textContent = records.alerts.length;
+  renderTable();
+}
+
+function showTab(tab,button){
+  currentTab = tab;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  el("search").value = "";
+  renderTable();
+}
+
+function renderTable(){
+  const rows = records[currentTab] || [];
+  const query = el("search").value.toLowerCase();
+
+  const filtered = rows.filter(row =>
+    Object.entries(row).some(([key,value]) =>
+      key !== "cnic_path" &&
+      String(value ?? "").toLowerCase().includes(query)
+    )
+  );
+
+  if(!filtered.length){
+    el("tableHead").innerHTML = "";
+    el("tableBody").innerHTML = '<tr><td>No records found.</td></tr>';
+    el("status").textContent = "Showing 0 records";
+    return;
+  }
+
+  // Private CNIC storage paths are intentionally not displayed here.
+  const columns = Object.keys(filtered[0]).filter(k => k !== "cnic_path");
+
+  el("tableHead").innerHTML =
+    "<tr>" + columns.map(k=>"<th>"+safe(k.replaceAll("_"," "))+"</th>").join("") + "</tr>";
+
+  el("tableBody").innerHTML = filtered.map(row =>
+    "<tr>" + columns.map(k =>
+      "<td>"+safe(typeof row[k] === "object" && row[k] !== null
+        ? JSON.stringify(row[k]) : row[k])+"</td>"
+    ).join("") + "</tr>"
+  ).join("");
+
+  el("status").textContent = "Showing " + filtered.length + " records";
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+(async function(){
+  const allowed = await checkAdmin();
+  if(allowed){
+    el("loginPanel").classList.add("hidden");
+    el("dashboard").classList.remove("hidden");
+    el("logoutBtn").classList.remove("hidden");
+    await loadData();
+  }
+})();
+</script>
+</body>
+</html>
+
