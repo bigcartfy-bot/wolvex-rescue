@@ -239,7 +239,10 @@ function renderTable(){
       ? `<td>
           <button onclick="openVehicleQR(${id})">QR Profile</button>
           <button class="secondary" onclick="editVehicle(${id})">Edit</button>
-          <button onclick="deleteVehicle(${id})">Delete</button>
+          <button onclick="setVehicleStatus(${id}, '${row.status === "blocked" ? "active" : "blocked"}')">
+  ${row.status === "blocked" ? "Activate" : "Block"}
+</button>
+<button onclick="deleteVehicle(${id})">Delete</button>
         </td>`
       : "";
 
@@ -296,7 +299,28 @@ async function editVehicle(id){
   alert("Vehicle updated successfully!");
   await loadData();
 }
+async function setVehicleStatus(id, newStatus){
+  const action = newStatus === "blocked" ? "BLOCK" : "ACTIVATE";
 
+  const confirmed = confirm(
+    "Are you sure you want to " + action + " this vehicle?"
+  );
+
+  if(!confirmed) return;
+
+  const {error} = await db
+    .from("vehicles")
+    .update({status: newStatus})
+    .eq("id", id);
+
+  if(error){
+    alert("Status update failed: " + error.message);
+    return;
+  }
+
+  alert("Vehicle status changed to " + newStatus.toUpperCase());
+  await loadData();
+}
 async function deleteVehicle(id){
   const vehicle = records.vehicles.find(v => Number(v.id) === id);
   if(!vehicle) return alert("Vehicle record not found.");
