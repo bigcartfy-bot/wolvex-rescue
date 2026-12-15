@@ -129,29 +129,34 @@ async function checkAdmin(){
 }
 
 
+
 async function login(){
   el("message").textContent = "Checking account...";
+
   const email = el("email").value.trim();
   const password = el("password").value;
 
   const {error} = await db.auth.signInWithPassword({email,password});
+
   if(error){
-    el("message").textContent = error.message;
+    el("message").textContent = "Login error: " + error.message;
     return;
   }
 
   const allowed = await checkAdmin();
+
   if(!allowed){
     await db.auth.signOut();
-    el("message").textContent = "Access denied. This account is not an authorized administrator.";
     return;
   }
 
   el("loginPanel").classList.add("hidden");
   el("dashboard").classList.remove("hidden");
   el("logoutBtn").classList.remove("hidden");
+
   await loadData();
 }
+
 
 async function loadData(){
   el("status").textContent = "Loading records...";
