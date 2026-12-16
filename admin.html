@@ -56,6 +56,7 @@ th{background:#f8fafc}
         <div class="stat"><small>Registered Vehicles</small><strong id="vehicleCount">—</strong></div>
         <div class="stat"><small>Public Profiles</small><strong id="profileCount">—</strong></div>
         <div class="stat"><small>Emergency Alerts</small><strong id="alertCount">—</strong></div>
+        <div class="stat"><small>Pending Sticker Orders</small><strong id="orderCount">—</strong></div>
       </div>
     </div>
 
@@ -64,6 +65,7 @@ th{background:#f8fafc}
         <button class="active" onclick="showTab('vehicles',this)">Vehicles</button>
         <button onclick="showTab('profiles',this)">Public Profiles</button>
         <button onclick="showTab('alerts',this)">Emergency Alerts</button>
+        <button onclick="showTab('orders',this)">Sticker Orders</button>
       </div>
       <input id="search" placeholder="Search displayed records..." oninput="renderTable()">
       <button class="secondary" onclick="loadData()">Refresh Data</button>
@@ -84,7 +86,7 @@ const SUPABASE_KEY = "sb_publishable_zmmvyVbATJsI4yyNKEs3xQ_rVu-kNj1";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentTab = "vehicles";
-let records = {vehicles:[],profiles:[],alerts:[]};
+let records = {vehicles:[],profiles:[],alerts:[],orders:[]};
 
 function el(id){return document.getElementById(id);}
 
@@ -173,7 +175,8 @@ async function loadData(){
   const tables = [
     ["vehicles","vehicles"],
     ["profiles","vehicle_public_profiles"],
-    ["alerts","alerts"]
+    ["alerts","alerts"],
+    ["orders","sticker_orders"]
   ];
 
   for(const [key,table] of tables){
@@ -190,6 +193,8 @@ async function loadData(){
   el("vehicleCount").textContent = records.vehicles.length;
   el("profileCount").textContent = records.profiles.length;
   el("alertCount").textContent = records.alerts.length;
+  records.orders.sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1) || String(b.created_at).localeCompare(String(a.created_at)));
+  el("orderCount").textContent = records.orders.filter(o=>o.status==="pending").length;
   renderTable();
 }
 
@@ -224,7 +229,7 @@ function renderTable(){
   el("tableHead").innerHTML =
     "<tr>" +
     columns.map(k=>"<th>"+safe(k.replaceAll("_"," "))+"</th>").join("") +
-    (currentTab === "vehicles" ? "<th>Actions</th>" : "") +
+    (currentTab === "vehicles" || currentTab === "orders" ? "<th>Actions</th>" : "") +
     "</tr>";
 
   el("tableBody").innerHTML = filtered.map(row => {
@@ -233,6 +238,14 @@ function renderTable(){
         ? JSON.stringify(row[k]) : row[k])+"</td>"
     ).join("");
 
+    if(currentTab === "orders"){
+      const oid = String(row.id).replace(/[^a-f0-9-]/gi,"");
+      const pend = row.status === "pending";
+      const act = "<td>" +
+        (pend ? `<button onclick="reviewOrder('${oid}','approved')">Approve</button> <button class="secondary" onclick="reviewOrder('${oid}','rejected')">Reject</button>` : "") +
+        (row.proof_path ? ` <button class="secondary" onclick="viewProof('${safe(row.proof_path)}')">Proof</button>` : "") + "</td>";
+      return "<tr>" + cells + act + "</tr>";
+    }
     const id = Number(row.id);
 
     const actions = currentTab === "vehicles" && Number.isSafeInteger(id)
@@ -250,6 +263,23 @@ function renderTable(){
   }).join("");
 
   el("status").textContent = "Showing " + filtered.length + " records";
+}
+async function reviewOrder(id, status){
+  let note = null;
+  if(status === "rejected"){
+    note = prompt("Reason for rejection (the customer will see this):", "Payment not received");
+    if(note === null) return;
+  }else if(!confirm("Approve this order? Only approve after you have seen the payment in your JazzCash account.")){
+    return;
+  }
+  const {error} = await db.from("sticker_orders").update({status, admin_note: note}).eq("id", id).eq("status","pending");
+  if(error){ alert("Update failed: " + error.message); return; }
+  await loadData();
+}
+async function viewProof(path){
+  const {data,error} = await db.storage.from("payment-proofs").createSignedUrl(path, 300);
+  if(error){ alert("Could not open screenshot: " + error.message); return; }
+  window.open(data.signedUrl, "_blank", "noopener");
 }
 function openVehicleQR(id){
   const url = "https://wolvex-rescue.vercel.app/?id=" + encodeURIComponent(id);
