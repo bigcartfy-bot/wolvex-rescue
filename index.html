@@ -106,6 +106,7 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
 .light .gc a:not(.btn):not(.wabtn){color:#0b1220}.light .gc .btn.o{background:#fff}
 @media(max-width:860px){nav .wrap{flex-wrap:wrap;height:auto;padding:10px 20px 6px}.links{display:flex!important;order:3;width:100%;overflow-x:auto;gap:18px;padding:4px 0 6px;white-space:nowrap}}
 .promo{background:#c8101a;color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:14px}
+.vbox{position:relative;aspect-ratio:16/9;background:#0b1220;border-radius:14px;overflow:hidden;cursor:pointer;display:grid;place-items:center;margin-bottom:14px}.vbox img,.vbox iframe,.vbox video{position:absolute;left:0;top:0;width:100%;height:100%;border:0;object-fit:cover}.play{position:relative;width:58px;height:58px;border-radius:50%;background:#c8101a;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 18px #0008}.soon{color:var(--mute);font-weight:700;font-size:14px}
 @media(prefers-reduced-motion:reduce){.veh,.road,.ping,.alert,.wh,.pv,.pl{animation:none}.alert{opacity:1}}
 </style>
 </head>
@@ -165,6 +166,12 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
  </div></div>
 </div></section>
 
+<section id="videos" class="s alt"><div class="wrap">
+ <div class="eyebrow" data-ur="ویڈیوز">Videos</div><h2 class="t" data-ur="دیکھیں یہ کیسے کام کرتا ہے">Watch how it works</h2>
+ <p class="sub" data-ur="چھوٹی ویڈیوز میں دیکھیں کہ وولویکس ریسکیو کیسے استعمال کریں۔">Short videos that show how to use Wolvex Rescue, step by step.</p>
+ <div class="grid" id="videoGrid"></div>
+</div></section>
+
 <section id="usecases" class="s"><div class="wrap">
  <svg width="0" height="0" style="position:absolute"><symbol id="qrs" viewBox="0 0 20 20"><rect width="20" height="20" rx="2" fill="#fff"/><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2z" fill="#0b1220"/><path d="M4 4h2v2H4zM14 4h2v2h-2zM4 14h2v2H4zM10 10h3v3h-3zM14 14h4v4h-4z" fill="#c8101a"/></symbol></svg>
  <div class="eyebrow" data-ur="کہاں لگائیں">Where to stick it</div><h2 class="t" data-ur="کہیں بھی لگائیں">Stick it anywhere</h2>
@@ -214,10 +221,9 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
  <div class="eyebrow" data-ur="رابطہ">Contact</div><h2 class="t" data-ur="ہم سے رابطہ کریں">Get in touch</h2>
  <p class="sub" style="color:#667" data-ur="آرڈر، سوال یا مدد کے لیے ہمیں لکھیں یا واٹس ایپ کریں۔">For orders, questions or help, email us or message us on WhatsApp.</p>
  <div class="grid">
-  <div class="gc"><div class="ico">💬</div><h3>WhatsApp</h3><p style="margin-bottom:14px">+92 333 2534188</p><a class="wabtn" href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-ur="واٹس ایپ پر بات کریں">Chat on WhatsApp</span></a></div>
+  <div class="gc"><div class="ico">💬</div><h3>WhatsApp</h3><p style="margin-bottom:14px">+92 333 2534188</p><a class="wabtn" href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-ur="واٹس ایپ پر بات کریں">Chat on WhatsApp</span></a></div>
   <div class="gc"><div class="ico">✉️</div><h3 data-ur="ای میل">Email</h3><p style="margin-bottom:14px"><a href="mailto:wolvexit@gmail.com" style="font-weight:700">wolvexit@gmail.com</a></p><a class="btn" href="mailto:wolvexit@gmail.com" data-ur="ای میل بھیجیں">Send an email</a></div>
-  <div class="gc"><div class="ico">📞</div><h3 data-ur="فون">Phone</h3><p style="margin-bottom:14px"><a href="tel:+923332534188" style="font-weight:700">+92 333 2534188</a></p><a class="btn o" style="color:#0b1220" href="tel:+923332534188" data-ur="کال کریں">Call us</a></div>
- </div>
+   </div>
 </div></section>
 
 <section id="policy" class="s"><div class="wrap pol">
@@ -278,8 +284,8 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
 </div>
 
 <div class="footer" data-ur="© وولویکس ریسکیو | ایمرجنسی گاڑی حفاظت">© Wolvex Rescue | Emergency Vehicle Safety</div>
-<div class="footer" style="padding-top:0;border:0"><a href="mailto:wolvexit@gmail.com">wolvexit@gmail.com</a> · <a href="tel:+923332534188">+92 333 2534188</a> · <a href="#policy" data-ur="پالیسی">Policy</a></div>
-<a class="wa" href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<div class="footer" style="padding-top:0;border:0"><a href="mailto:wolvexit@gmail.com">wolvexit@gmail.com</a> · <a data-wa href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" target="_blank" rel="noopener">WhatsApp +92 333 2534188</a> · <a href="#policy" data-ur="پالیسی">Policy</a></div>
+<a class="wa" href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <script>
 const SUPABASE_URL="https://ieglxyhhxnwqjuhogkoy.supabase.co";
@@ -860,6 +866,39 @@ function applyLang(){
 const _sl=setLanguage;
 setLanguage=function(lang){_sl(lang);isUr=lang==="ur";document.documentElement.lang=lang;document.documentElement.dir=isUr?"rtl":"ltr";document.body.classList.toggle("urdu",isUr);applyLang()};
 ["result","profile"].forEach(id=>new MutationObserver(applyLang).observe($(id),{childList:true,subtree:true}));
+</script>
+<script>
+const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// ===== Videos: put the YouTube video ID in yt (the part after v= in the link), or a file path in mp4 =====
+const VIDEOS=[
+ {title:"What is Wolvex Rescue?",ur:"وولویکس ریسکیو کیا ہے؟",desc:"A short look at how one scan can reach your family.",descUr:"مختصر ویڈیو: ایک اسکین کیسے آپ کے گھر والوں تک پہنچتا ہے۔",yt:"",mp4:""},
+ {title:"Register, order and pay",ur:"رجسٹر کریں، آرڈر دیں اور ادائیگی کریں",desc:"Create your account, add your vehicle, choose a sticker and pay with JazzCash.",descUr:"اکاؤنٹ بنائیں، گاڑی شامل کریں، اسٹیکر چنیں اور جیز کیش سے ادائیگی کریں۔",yt:"",mp4:""},
+ {title:"Stick it and set up family alerts",ur:"اسٹیکر لگائیں اور فیملی الرٹ چالو کریں",desc:"Where to place the sticker and how your family turns on alerts.",descUr:"اسٹیکر کہاں لگائیں اور گھر والے الرٹ کیسے چالو کریں۔",yt:"",mp4:""},
+ {title:"Found a Wolvex QR? What to do",ur:"وولویکس QR ملے تو کیا کریں؟",desc:"How anyone can scan, send an alert and call for help.",descUr:"کوئی بھی اسکین کرکے الرٹ بھیج سکتا ہے اور مدد کو بلا سکتا ہے۔",yt:"",mp4:""}
+];
+function renderVideos(){
+ const g=document.getElementById("videoGrid");if(!g)return;
+ g.innerHTML=VIDEOS.map((v,i)=>`<div class="gc"><div class="vbox" data-i="${i}">${v.yt?`<img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.yt)}/hqdefault.jpg" alt=""><span class="play">▶</span>`:(v.mp4?'<span class="play">▶</span>':'<span class="soon" data-ur="جلد آ رہی ہے">Coming soon</span>')}</div><h3 data-ur="${v.ur}">${esc(v.title)}</h3><p data-ur="${v.descUr}">${esc(v.desc)}</p></div>`).join("");
+ g.querySelectorAll(".vbox").forEach(b=>b.onclick=()=>{const v=VIDEOS[b.dataset.i];
+  if(v.yt)b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  else if(v.mp4)b.innerHTML=`<video src="${esc(v.mp4)}" controls autoplay playsinline></video>`;
+ });
+}
+renderVideos();
+
+function openWhatsApp(ev){
+ const num="923332534188",text="Hello Wolvex Rescue";
+ const mobile=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(!mobile)return; // on a computer the normal wa.me link opens in a new tab
+ ev.preventDefault();
+ const app="whatsapp://send?phone="+num+"&text="+encodeURIComponent(text);
+ const web="https://wa.me/"+num+"?text="+encodeURIComponent(text);
+ let left=false;const onHide=()=>{if(document.hidden)left=true;};
+ document.addEventListener("visibilitychange",onHide);
+ location.href=app;
+ setTimeout(()=>{document.removeEventListener("visibilitychange",onHide);if(!left&&!document.hidden)window.open(web,"_blank","noopener");},1800);
+}
+document.querySelectorAll("[data-wa]").forEach(a=>a.addEventListener("click",openWhatsApp));
 </script>
 </body>
 </html>
