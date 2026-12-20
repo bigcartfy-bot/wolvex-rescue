@@ -1,396 +1,141 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wolvex Rescue | Admin Panel</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wolvex Rescue | Admin</title><meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
-header{background:#111827;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:800}.logo span{color:#ef3340}
-button{background:#d71920;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
-button.secondary{background:#263449}
-main{max-width:1200px;margin:30px auto;padding:0 16px}
-.panel{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 4px 18px #1118270a}
-h2{margin-top:0}
-input{width:100%;padding:13px;margin:8px 0;border:1px solid #d1d5db;border-radius:8px;font-size:15px}
-.login{max-width:420px;margin:70px auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.stat{background:#fff;padding:20px;border:1px solid #e5e7eb;border-radius:12px}
-.stat small{color:#64748b}.stat strong{display:block;font-size:28px;margin-top:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tabs button{background:#263449}.tabs button.active{background:#d71920}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:600px}
-th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
-th{background:#f8fafc}
-.muted{color:#64748b;font-size:13px}
-#message{color:#d71920;white-space:pre-wrap}
-.hidden{display:none!important}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">WOLVEX <span>RESCUE</span> | ADMIN</div>
-  <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
-</header>
-
-<main>
-  <section id="loginPanel" class="panel login">
-    <h2>Admin Login</h2>
-    <p class="muted">Authorized Wolvex administrator only.</p>
-    <input id="email" type="email" placeholder="Admin email">
-    <input id="password" type="password" placeholder="Password">
-    <button style="width:100%" onclick="login()">Secure Login</button>
-    <p id="message"></p>
-  </section>
-
-  <section id="dashboard" class="hidden">
-    <div class="panel">
-      <h2>Dashboard Overview</h2>
-      <p class="muted" id="welcome"></p>
-      <div class="stats">
-        <div class="stat"><small>Registered Vehicles</small><strong id="vehicleCount">—</strong></div>
-        <div class="stat"><small>Public Profiles</small><strong id="profileCount">—</strong></div>
-        <div class="stat"><small>Emergency Alerts</small><strong id="alertCount">—</strong></div>
-        <div class="stat"><small>Pending Sticker Orders</small><strong id="orderCount">—</strong></div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="tabs">
-        <button class="active" onclick="showTab('vehicles',this)">Vehicles</button>
-        <button onclick="showTab('profiles',this)">Public Profiles</button>
-        <button onclick="showTab('alerts',this)">Emergency Alerts</button>
-        <button onclick="showTab('orders',this)">Sticker Orders</button>
-      </div>
-      <input id="search" placeholder="Search displayed records..." oninput="renderTable()">
-      <button class="secondary" onclick="loadData()">Refresh Data</button>
-      <p id="status" class="muted">Loading...</p>
-      <div class="table-wrap">
-        <table>
-          <thead id="tableHead"></thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-</main>
-
+:root{--red:#c8101a;--ink:#0b1220;--bg:#f3f5f9;--line:#e4e8f0;--mut:#667085}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172033;font:14px/1.5 Inter,Arial,sans-serif}
+.hidden{display:none!important}button{font:inherit;cursor:pointer}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700}.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.d{background:#8f0b12}.btn.s{padding:5px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d0d5dd;border-radius:8px;font:inherit;background:#fff}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:16px}
+.lbox{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:400px}.lbox h2{margin:0 0 4px}.logo{font-weight:800;font-size:20px;letter-spacing:.5px}.logo b{color:var(--red)}
+#app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#cbd5e1;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+aside .logo{color:#fff;padding:4px 10px 16px}aside button.nv{background:none;border:0;color:#cbd5e1;text-align:left;padding:10px 12px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
+aside button.nv.on,aside button.nv:hover{background:#1b2740;color:#fff}aside button.nv.on{box-shadow:inset 3px 0 var(--red)}
+.pill{background:var(--red);color:#fff;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700}
+aside .me{margin-top:auto;padding:10px;font-size:12px;border-top:1px solid #1f2c47;word-break:break-all}
+main{padding:22px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.top h1{margin:0;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.card small{color:var(--mut)}.card strong{display:block;font-size:26px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h3{margin:0 0 10px;font-size:15px}
+.bar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.bar input{max-width:280px}.bar select{max-width:170px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+.mut{color:var(--mut)}.pg{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:10px 2px}.pg span:first-child{margin-right:auto;color:var(--mut)}
+.b{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}.b.pending{background:#fef3c7;color:#92400e}.b.approved,.b.active{background:#d1fae5;color:#065f46}.b.rejected,.b.blocked{background:#fee2e2;color:#991b1b}.b.sos{background:#fee2e2;color:#991b1b}.b.scan{background:#dbeafe;color:#1e40af}
+#modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:20}.mbox{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto}.mbox h3{margin:0 0 12px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin-bottom:12px}.kv span{color:var(--mut)}.kv b{word-break:break-word}.mbox label{display:block;font-weight:700;margin:10px 0 4px}.mbox img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.act{display:flex;gap:8px;margin-top:14px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:30}#toast div{background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;max-width:340px}#toast .err{background:#8f0b12}
+@media(max-width:860px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}aside .me{margin:0;border:0}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<div id="login"><div class="lbox"><div class="logo">WOLVEX <b>RESCUE</b></div><h2>Admin sign in</h2><p class="mut">Authorized administrators only.</p>
+<input id="em" type="email" placeholder="Admin email" autocomplete="username"><div style="height:8px"></div><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<div style="height:12px"></div><button class="btn" style="width:100%" id="go">Sign in</button><p id="lmsg" style="color:#991b1b"></p></div></div>
+<div id="app" class="hidden"><aside><div class="logo">WOLVEX <b>RESCUE</b></div>
+<button class="nv" data-view="dash">Dashboard</button><button class="nv" data-view="orders">Sticker Orders <span class="pill" id="pc">0</span></button><button class="nv" data-view="vehicles">Vehicles</button><button class="nv" data-view="alerts">Emergency Alerts</button>
+<div class="me"><div id="who"></div><button class="btn g s" style="margin-top:8px" data-act="logout">Sign out</button></div></aside>
+<main><div class="top"><h1 id="ttl"></h1><div><button class="btn g" data-act="exp">Export CSV</button> <button class="btn" data-act="refresh">Refresh</button></div></div><div id="content"></div></main></div>
+<div id="modal" class="hidden"></div><div id="toast"></div>
 <script>
-const SUPABASE_URL = "https://ieglxyhhxnwqjuhogkoy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zmmvyVbATJsI4yyNKEs3xQ_rVu-kNj1";
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let currentTab = "vehicles";
-let records = {vehicles:[],profiles:[],alerts:[],orders:[]};
-
-function el(id){return document.getElementById(id);}
-
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-
-
-async function checkAdmin(){
-  const {data:{user},error} = await db.auth.getUser();
-
-  if(error){
-    el("message").textContent = "AUTH ERROR: " + error.message;
-    return false;
-  }
-
-  if(!user){
-    el("message").textContent = "No authenticated user found.";
-    return false;
-  }
-
-  const {data,error:adminError} = await db
-    .from("admin_users")
-    .select("id,email,role")
-    .eq("email",user.email)
-    .eq("id",user.id)
-    .maybeSingle();
-
-  if(adminError){
-    el("message").textContent = "DATABASE ERROR: " + adminError.message;
-    return false;
-  }
-
-  if(!data){
-    el("message").textContent =
-      "ADMIN NOT FOUND. Login email: " + user.email +
-      " | Login ID: " + user.id;
-    return false;
-  }
-
-  if(data.role !== "super_admin"){
-    el("message").textContent = "Wrong admin role: " + data.role;
-    return false;
-  }
-
-  el("welcome").textContent = "Logged in as " + user.email;
-  return true;
-}
-
-
-
-async function login(){
-  el("message").textContent = "Checking account...";
-
-  const email = el("email").value.trim();
-  const password = el("password").value;
-
-  const {error} = await db.auth.signInWithPassword({email,password});
-
-  if(error){
-    el("message").textContent = "Login error: " + error.message;
-    return;
-  }
-
-  const allowed = await checkAdmin();
-
-  if(!allowed){
-    await db.auth.signOut();
-    return;
-  }
-
-  el("loginPanel").classList.add("hidden");
-  el("dashboard").classList.remove("hidden");
-  el("logoutBtn").classList.remove("hidden");
-
-  await loadData();
-}
-
-
-async function loadData(){
-  el("status").textContent = "Loading records...";
-
-  const tables = [
-    ["vehicles","vehicles"],
-    ["profiles","vehicle_public_profiles"],
-    ["alerts","alerts"],
-    ["orders","sticker_orders"]
-  ];
-
-  for(const [key,table] of tables){
-    const {data,error} = await db.from(table).select("*").limit(500);
-    if(error){
-      records[key] = [];
-      console.error(table,error.message);
-      el("status").textContent = "Some data could not load: " + table + " — " + error.message;
-    }else{
-      records[key] = data || [];
-    }
-  }
-
-  el("vehicleCount").textContent = records.vehicles.length;
-  el("profileCount").textContent = records.profiles.length;
-  el("alertCount").textContent = records.alerts.length;
-  records.orders.sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1) || String(b.created_at).localeCompare(String(a.created_at)));
-  el("orderCount").textContent = records.orders.filter(o=>o.status==="pending").length;
-  renderTable();
-}
-
-function showTab(tab,button){
-  currentTab = tab;
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  el("search").value = "";
-  renderTable();
-}
-
-function renderTable(){
-  const rows = records[currentTab] || [];
-  const query = el("search").value.toLowerCase();
-
-  const filtered = rows.filter(row =>
-    Object.entries(row).some(([key,value]) =>
-      key !== "cnic_path" &&
-      String(value ?? "").toLowerCase().includes(query)
-    )
-  );
-
-  if(!filtered.length){
-    el("tableHead").innerHTML = "";
-    el("tableBody").innerHTML = '<tr><td>No records found.</td></tr>';
-    el("status").textContent = "Showing 0 records";
-    return;
-  }
-
-  const columns = Object.keys(filtered[0]).filter(k => k !== "cnic_path");
-
-  el("tableHead").innerHTML =
-    "<tr>" +
-    columns.map(k=>"<th>"+safe(k.replaceAll("_"," "))+"</th>").join("") +
-    (currentTab === "vehicles" || currentTab === "orders" ? "<th>Actions</th>" : "") +
-    "</tr>";
-
-  el("tableBody").innerHTML = filtered.map(row => {
-    const cells = columns.map(k =>
-      "<td>"+safe(typeof row[k] === "object" && row[k] !== null
-        ? JSON.stringify(row[k]) : row[k])+"</td>"
-    ).join("");
-
-    if(currentTab === "orders"){
-      const oid = String(row.id).replace(/[^a-f0-9-]/gi,"");
-      const pend = row.status === "pending";
-      const act = "<td>" +
-        (pend ? `<button onclick="reviewOrder('${oid}','approved')">Approve</button> <button class="secondary" onclick="reviewOrder('${oid}','rejected')">Reject</button>` : "") +
-        (row.proof_path ? ` <button class="secondary" onclick="viewProof('${safe(row.proof_path)}')">Proof</button>` : "") + "</td>";
-      return "<tr>" + cells + act + "</tr>";
-    }
-    const id = Number(row.id);
-
-    const actions = currentTab === "vehicles" && Number.isSafeInteger(id)
-      ? `<td>
-          <button onclick="openVehicleQR(${id})">QR Profile</button>
-          <button class="secondary" onclick="editVehicle(${id})">Edit</button>
-          <button onclick="setVehicleStatus(${id}, '${row.status === "blocked" ? "active" : "blocked"}')">
-  ${row.status === "blocked" ? "Activate" : "Block"}
-</button>
-<button onclick="deleteVehicle(${id})">Delete</button>
-        </td>`
-      : "";
-
-    return "<tr>" + cells + actions + "</tr>";
-  }).join("");
-
-  el("status").textContent = "Showing " + filtered.length + " records";
-}
-async function reviewOrder(id, status){
-  let note = null;
-  if(status === "rejected"){
-    note = prompt("Reason for rejection (the customer will see this):", "Payment not received");
-    if(note === null) return;
-  }else if(!confirm("Approve this order? Only approve after you have seen the payment in your JazzCash account.")){
-    return;
-  }
-  const {error} = await db.from("sticker_orders").update({status, admin_note: note}).eq("id", id).eq("status","pending");
-  if(error){ alert("Update failed: " + error.message); return; }
-  await loadData();
-}
-async function viewProof(path){
-  const {data,error} = await db.storage.from("payment-proofs").createSignedUrl(path, 300);
-  if(error){ alert("Could not open screenshot: " + error.message); return; }
-  window.open(data.signedUrl, "_blank", "noopener");
-}
-function openVehicleQR(id){
-  const url = "https://wolvex-rescue.vercel.app/?id=" + encodeURIComponent(id);
-  window.open(url, "_blank", "noopener");
-}
-
-async function editVehicle(id){
-  const vehicle = records.vehicles.find(v => Number(v.id) === id);
-  if(!vehicle) return alert("Vehicle record not found.");
-
-  const vehicle_number = prompt("Vehicle Number:", vehicle.vehicle_number || "");
-  if(vehicle_number === null) return;
-
-  const owner_name = prompt("Owner Name:", vehicle.owner_name || "");
-  if(owner_name === null) return;
-
-  const phone = prompt("Owner Phone:", vehicle.phone || "");
-  if(phone === null) return;
-
-  const emergency_contact = prompt("Emergency Contact:", vehicle.emergency_contact || "");
-  if(emergency_contact === null) return;
-
-  const location = prompt("City / Location:", vehicle.location || "");
-  if(location === null) return;
-
-  if(!vehicle_number.trim() || !owner_name.trim()){
-    alert("Vehicle Number and Owner Name are required.");
-    return;
-  }
-
-  const {error} = await db
-    .from("vehicles")
-    .update({
-      vehicle_number: vehicle_number.trim(),
-      owner_name: owner_name.trim(),
-      phone: phone.trim(),
-      emergency_contact: emergency_contact.trim(),
-      location: location.trim()
-    })
-    .eq("id", id);
-
-  if(error){
-    alert("Update failed: " + error.message);
-    return;
-  }
-
-  alert("Vehicle updated successfully!");
-  await loadData();
-}
-async function setVehicleStatus(id, newStatus){
-  const action = newStatus === "blocked" ? "BLOCK" : "ACTIVATE";
-
-  const confirmed = confirm(
-    "Are you sure you want to " + action + " this vehicle?"
-  );
-
-  if(!confirmed) return;
-
-  const {error} = await db
-    .from("vehicles")
-    .update({status: newStatus})
-    .eq("id", id);
-
-  if(error){
-    alert("Status update failed: " + error.message);
-    return;
-  }
-
-  alert("Vehicle status changed to " + newStatus.toUpperCase());
-  await loadData();
-}
-async function deleteVehicle(id){
-  const vehicle = records.vehicles.find(v => Number(v.id) === id);
-  if(!vehicle) return alert("Vehicle record not found.");
-
-  const confirmed = confirm(
-    "Are you sure you want to permanently delete vehicle " +
-    vehicle.vehicle_number + "?"
-  );
-
-  if(!confirmed) return;
-
-  const {error} = await db
-    .from("vehicles")
-    .delete()
-    .eq("id", id);
-
-  if(error){
-    alert("Delete failed: " + error.message);
-    return;
-  }
-
-  alert("Vehicle deleted successfully.");
-    await loadData();
-}
-
-async function logout(){
-  await db.auth.signOut();
-  location.reload();
-}
-
-(async function(){
-  const allowed = await checkAdmin();
-  if(allowed){
-    el("loginPanel").classList.add("hidden");
-    el("dashboard").classList.remove("hidden");
-    el("logoutBtn").classList.remove("hidden");
-    await loadData();
-  }
-})();
-</script>
-</body>
-</html>
-
+const db=supabase.createClient("https://ieglxyhhxnwqjuhogkoy.supabase.co","sb_publishable_zmmvyVbATJsI4yyNKEs3xQ_rVu-kNj1");
+const $=id=>document.getElementById(id);
+const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>d?new Date(d).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}):"—";
+const rs=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
+const S={v:[],o:[],a:[],em:{},view:"dash",page:{},q:{},f:{}};const TITLES={dash:"Dashboard",orders:"Sticker Orders",vehicles:"Vehicles",alerts:"Emergency Alerts"};
+const TL={both:"Online + Offline",online:"Online",offline:"Offline"};
+const DM={pdf:"Customer prints it (PDF)",post:"📦 We print + DELIVER"};
+function toast(m,t){const d=document.createElement("div");d.textContent=m;if(t)d.className=t;$("toast").appendChild(d);setTimeout(()=>d.remove(),4500);}
+const vno=id=>{const v=S.v.find(x=>String(x.id)===String(id));return v?v.vehicle_number:"#"+id;};
+const intl=n=>{n=String(n||"").replace(/\D/g,"");if(n.startsWith("00"))n=n.slice(2);else if(n.startsWith("0"))n="92"+n.slice(1);return n;};
+const oem=id=>S.em[id]||"—";
+function waLink(o){const v=vno(o.vehicle_id);let t;
+ if(o.status==="approved")t=`Assalam o Alaikum ${o.sender_name}, your Wolvex Rescue payment of ${rs(o.amount)} (Txn ${o.txn_id}) is approved. Your QR stickers for ${v} are ready: log in at https://wolvex-rescue.vercel.app, open your vehicle and print or save them. Thank you!`;
+ else if(o.status==="rejected")t=`Assalam o Alaikum ${o.sender_name}, we could not verify your Wolvex Rescue payment (Txn ${o.txn_id}). Reason: ${o.admin_note||"-"}. Please contact us or submit the payment details again.`;
+ else t=`Assalam o Alaikum ${o.sender_name}, we received your Wolvex Rescue order for ${v} (${rs(o.amount)}, Txn ${o.txn_id}). We are verifying the payment and will confirm shortly.`;
+ return "https://wa.me/"+intl(o.customer_whatsapp||o.sender_phone)+"?text="+encodeURIComponent(t);}
+const badge=s=>`<span class="b ${esc(s||"active")}">${esc(s||"active")}</span>`;
+async function isAdmin(){const {data:{user}}=await db.auth.getUser();if(!user)return null;
+ const {data,error}=await db.from("admin_users").select("id,email,role").eq("id",user.id).maybeSingle();
+ if(error){$("lmsg").textContent="Database error: "+error.message;return null;}
+ if(!data||data.role!=="super_admin"){$("lmsg").textContent="This account is not an administrator.";return null;}
+ return user;}
+async function enter(user){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("who").textContent=user.email;await load();}
+$("go").onclick=async()=>{$("lmsg").textContent="Checking…";const {error}=await db.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+ if(error){$("lmsg").textContent=error.message;return;}const u=await isAdmin();if(!u){await db.auth.signOut();return;}$("lmsg").textContent="";enter(u);};
+async function load(){
+ const q=(t,o)=>db.from(t).select("*").order(o,{ascending:false}).limit(1000);
+ const [v,o,a,em]=await Promise.all([q("vehicles","id"),q("sticker_orders","created_at"),q("alerts","created_at"),db.rpc("admin_owner_emails")]);
+ S.em={};(em.data||[]).forEach(x=>S.em[x.id]=x.email);if(em.error)toast("Owner emails: run sticker_orders_v2.sql ("+em.error.message+")","err");
+ [v,o,a].forEach((r,i)=>r.error&&toast(["Vehicles","Orders","Alerts"][i]+": "+r.error.message,"err"));
+ S.v=v.data||[];S.o=o.data||[];S.a=a.data||[];render();}
+function render(){document.querySelectorAll(".nv").forEach(b=>b.classList.toggle("on",b.dataset.view===S.view));
+ $("ttl").textContent=TITLES[S.view];$("pc").textContent=S.o.filter(o=>o.status==="pending").length;$("pc").classList.toggle("hidden",!+$("pc").textContent);
+ $("content").innerHTML=({dash,orders,vehicles,alerts})[S.view]();if(S.view!=="dash")draw();}
+function rowsFor(view){const q=(S.q[view]||"").toLowerCase(),f=S.f[view]||"all";
+ if(view==="orders")return S.o.filter(o=>(f==="all"||o.status===f)&&JSON.stringify([o.txn_id,o.sender_name,o.sender_phone,o.customer_city,o.customer_cnic,o.placement,vno(o.vehicle_id)]).toLowerCase().includes(q));
+ if(view==="vehicles")return S.v.filter(v=>(f==="all"||(v.status||"active")===f)&&JSON.stringify([v.vehicle_number,v.owner_name,v.phone,v.emergency_contact,v.location]).toLowerCase().includes(q));
+ return S.a.filter(a=>(f==="all"||a.kind===f)&&(vno(a.vehicle_id)+a.kind).toLowerCase().includes(q));}
+function cells(view,x){
+ if(view==="orders")return [fmt(x.created_at),"<b>"+esc(vno(x.vehicle_id))+"</b>",esc(x.placement)+"<br><span class='mut'>"+TL[x.qr_type]+" · "+x.size_mm/10+" cm"+(x.delivery_method==="post"?" · 📦 DELIVER":"")+"</span>","<b>"+rs(x.amount)+"</b>"+(x.discount_percent?"<br><span class='mut'>"+x.discount_percent+"% off</span>":""),esc(x.sender_name)+"<br><span class='mut'>"+esc(x.bank_name||"")+" · "+esc(x.sender_account||x.sender_phone)+"</span>",esc(x.txn_id),badge(x.status),`<button class="btn s" data-act="review" data-id="${esc(x.id)}">${x.status==="pending"?"Review":"View"}</button>`];
+ if(view==="vehicles"){const bl=x.status==="blocked";return [x.id,"<b>"+esc(x.vehicle_number)+"</b>",esc(x.owner_name)+"<br><span class='mut'>"+esc(oem(x.owner_id))+"</span>",esc(x.phone),esc(x.emergency_contact),esc(x.location),badge(x.status),`<button class="btn s" data-act="hist" data-id="${x.id}">History</button> <button class="btn g s" data-act="edit" data-id="${x.id}">Edit</button> <button class="btn g s" data-act="toggle" data-id="${x.id}">${bl?"Activate":"Block"}</button> <a class="btn g s" style="text-decoration:none" target="_blank" rel="noopener" href="https://wolvex-rescue.vercel.app/?id=${encodeURIComponent(x.id)}">Open</a> <button class="btn d s" data-act="del" data-id="${x.id}">Delete</button>`];}
+ return [fmt(x.created_at),"<b>"+esc(vno(x.vehicle_id))+"</b>",badge(x.kind),x.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${x.lat},${x.lng}">Open map</a>`:"<span class='mut'>not shared</span>",x.notified??0];}
+const HEAD={orders:["Date","Vehicle","Order","Amount","Sender","Txn ID","Status",""],vehicles:["ID","Vehicle","Owner / email","Phone","Emergency","Location","Status","Actions"],alerts:["Time","Vehicle","Type","Location","Phones notified"]};
+function draw(){const view=S.view,rows=rowsFor(view),per=20,pages=Math.max(1,Math.ceil(rows.length/per));S.page[view]=Math.min(S.page[view]||0,pages-1);const pg=S.page[view];
+ const sl=rows.slice(pg*per,pg*per+per);
+ $("tbl").innerHTML=`<div class="tw"><table><thead><tr>${HEAD[view].map(h=>"<th>"+h+"</th>").join("")}</tr></thead><tbody>${sl.length?sl.map(r=>"<tr>"+cells(view,r).map(c=>"<td>"+c+"</td>").join("")+"</tr>").join(""):`<tr><td colspan="9" class="mut">No records found.</td></tr>`}</tbody></table></div>
+ <div class="pg"><span>${rows.length} records</span><button class="btn g s" data-act="pg" data-id="-1" ${pg<=0?"disabled":""}>‹ Prev</button><span>${pg+1} / ${pages}</span><button class="btn g s" data-act="pg" data-id="1" ${pg>=pages-1?"disabled":""}>Next ›</button></div>`;}
+function bar(view,opts){return `<div class="bar"><input id="q" placeholder="Search…" value="${esc(S.q[view]||"")}"><select id="f">${opts.map(o=>`<option value="${o}" ${(S.f[view]||"all")===o?"selected":""}>${o==="all"?"All":o[0].toUpperCase()+o.slice(1)}</option>`).join("")}</select></div><div id="tbl"></div>`;}
+const orders=()=>bar("orders",["all","pending","approved","rejected"]),vehicles=()=>bar("vehicles",["all","active","blocked"]),alerts=()=>bar("alerts",["all","sos","scan"]);
+function dash(){const pend=S.o.filter(o=>o.status==="pending"),appr=S.o.filter(o=>o.status==="approved"),today=new Date().toDateString();
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {l:d.toLocaleDateString("en-GB",{weekday:"short"}),n:S.a.filter(a=>new Date(a.created_at).toDateString()===d.toDateString()).length};});
+ const mx=Math.max(1,...days.map(d=>d.n));
+ const chart=`<svg viewBox="0 0 350 130" width="100%">${days.map((d,i)=>`<rect x="${i*50+10}" y="${100-d.n/mx*85}" width="30" height="${d.n/mx*85}" rx="4" fill="#c8101a"/><text x="${i*50+25}" y="118" font-size="11" text-anchor="middle" fill="#667085">${d.l}</text><text x="${i*50+25}" y="${94-d.n/mx*85}" font-size="11" text-anchor="middle" fill="#172033">${d.n}</text>`).join("")}</svg>`;
+ return `<div class="cards"><div class="card"><small>Registered vehicles</small><strong>${S.v.length}</strong></div><div class="card"><small>Blocked vehicles</small><strong>${S.v.filter(v=>v.status==="blocked").length}</strong></div>
+ <div class="card"><small>Pending orders</small><strong>${pend.length}</strong></div><div class="card"><small>Approved revenue</small><strong>${rs(appr.reduce((s,o)=>s+(o.amount||0),0))}</strong></div>
+ <div class="card"><small>Alerts today</small><strong>${S.a.filter(a=>new Date(a.created_at).toDateString()===today).length}</strong></div><div class="card"><small>Total alerts</small><strong>${S.a.length}</strong></div></div>
+ <div class="grid2"><div class="card"><h3>Alerts, last 7 days</h3>${chart}</div>
+ <div class="card"><h3>Orders waiting for approval</h3>${pend.length?pend.slice(0,6).map(o=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${esc(vno(o.vehicle_id))}</b> · ${rs(o.amount)}<br><span class="mut">${esc(o.sender_name)} · ${esc(o.txn_id)}</span></span><button class="btn s" data-act="review" data-id="${esc(o.id)}">Review</button></div>`).join(""):"<p class='mut'>No pending orders. 🎉</p>"}</div></div>`;}
+const modal=h=>{$("modal").innerHTML=`<div class="mbox">${h}</div>`;$("modal").classList.remove("hidden");};const closeM=()=>$("modal").classList.add("hidden");
+$("modal").onclick=e=>{if(e.target===$("modal"))closeM();};
+const ACT={
+ refresh:()=>load(),logout:async()=>{await db.auth.signOut();location.reload();},
+ pg:(id)=>{S.page[S.view]=(S.page[S.view]||0)+Number(id);draw();},
+ exp:()=>{if(S.view==="dash")return toast("Open Orders, Vehicles or Alerts to export.");const rows=rowsFor(S.view).map(r=>{const c={...r};delete c.cnic_path;delete c.customer_cnic;return c;});if(!rows.length)return toast("Nothing to export.");
+  const keys=Object.keys(rows[0]),csv=[keys.join(",")].concat(rows.map(r=>keys.map(k=>'"'+String(r[k]==null?"":r[k]).replace(/"/g,'""')+'"').join(","))).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="wolvex-"+S.view+".csv";a.click();},
+ review:async(id)=>{const o=S.o.find(x=>String(x.id)===id);if(!o)return;let img="";
+  if(o.proof_path){const {data}=await db.storage.from("payment-proofs").createSignedUrl(o.proof_path,300);if(data)img=`<label>Payment screenshot</label><a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(data.signedUrl)}" alt="proof"></a>`;}
+  const pend=o.status==="pending";
+  modal(`<h3>Order · ${esc(vno(o.vehicle_id))}</h3><div class="kv"><span>Status</span><b>${badge(o.status)}</b><span>Placed</span><b>${fmt(o.created_at)}</b><span>Sticker</span><b>${esc(o.placement)}<br>${TL[o.qr_type]} · ${o.size_mm/10} cm</b><span>Amount to receive</span><b>${rs(o.amount)}${o.discount_percent?" ("+o.discount_percent+"% launch discount from "+rs(o.base_amount)+")":""}</b><span>Delivery</span><b>${esc(DM[o.delivery_method]||DM.pdf)}${o.delivery_charge?" · delivery "+rs(o.delivery_charge):""}</b><span>Customer name</span><b>${esc(o.sender_name)}</b><span>City</span><b>${esc(o.customer_city||"—")}</b><span>Full address</span><b>${esc(o.customer_address||"—")}</b><span>CNIC</span><b>${esc(o.customer_cnic||"—")}</b><span>WhatsApp</span><b>${esc(o.customer_whatsapp||"—")}</b><span>Customer email</span><b>${esc(o.customer_email||"—")}</b><span>Mobile</span><b>${esc(o.sender_phone)}</b><span>Paid from (bank)</span><b>${esc(o.bank_name||"—")}</b><span>Sending account no.</span><b>${esc(o.sender_account||"—")}</b><span>Account holder</span><b>${esc(o.account_holder||"—")}</b><span>Transaction ID</span><b>${esc(o.txn_id)}</b><span>Account owner login</span><b>${esc(oem(o.owner_id))}</b>${o.admin_note?"<span>Note</span><b>"+esc(o.admin_note)+"</b>":""}</div>${img}
+  ${pend?`<label><input type="checkbox" id="ck" style="width:auto"> I checked this payment (amount, sender and transaction ID) in my JazzCash account</label><label>Rejection reason (only if rejecting)</label><input id="nt" placeholder="e.g. Payment not received">`:""}
+  <div class="act"><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(waLink(o))}">WhatsApp customer</a><button class="btn g" data-act="close">Close</button>${pend?`<button class="btn d" data-act="rej" data-id="${esc(o.id)}">Reject</button><button class="btn" id="ap" data-act="appr" data-id="${esc(o.id)}">Approve</button>`:""}</div>`);},
+ close:closeM,
+ hist:(id)=>{const v=S.v.find(x=>String(x.id)===id);if(!v)return;const os=S.o.filter(o=>String(o.vehicle_id)===id),as=S.a.filter(a=>String(a.vehicle_id)===id);
+  modal(`<h3>${esc(v.vehicle_number)} · history</h3><div class="kv"><span>Owner</span><b>${esc(v.owner_name)}</b><span>Login email</span><b>${esc(oem(v.owner_id))}</b><span>Phone</span><b>${esc(v.phone)}</b><span>Emergency</span><b>${esc(v.emergency_contact)}</b><span>Location</span><b>${esc(v.location)}</b><span>Status</span><b>${badge(v.status)}</b></div>
+  <h3 style="font-size:15px">Orders (${os.length})</h3>${os.length?os.map(o=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)">${fmt(o.created_at)} · ${esc(o.placement)} · ${TL[o.qr_type]} · <b>${rs(o.amount)}</b> ${badge(o.status)} <button class="btn g s" data-act="review" data-id="${esc(o.id)}">Open</button></div>`).join(""):"<p class='mut'>No orders.</p>"}
+  <h3 style="font-size:15px;margin-top:14px">Alerts (${as.length})</h3>${as.length?as.map(a=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)">${fmt(a.created_at)} · ${badge(a.kind)} · ${a.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${a.lat},${a.lng}">map</a>`:"no location"} · phones ${a.notified??0}</div>`).join(""):"<p class='mut'>No alerts.</p>"}
+  <div class="act"><button class="btn g" data-act="close">Close</button></div>`);},
+ appr:async(id)=>{if(!$("ck").checked)return toast("Please tick the payment check box first.","err");await setOrder(id,"approved",null);},
+ rej:async(id)=>{const n=$("nt").value.trim();if(!n)return toast("Please write a rejection reason.","err");await setOrder(id,"rejected",n);},
+ edit:(id)=>{const v=S.v.find(x=>String(x.id)===id);if(!v)return;const f=(k,l)=>`<label>${l}</label><input id="e_${k}" value="${esc(v[k])}">`;
+  modal(`<h3>Edit vehicle #${esc(v.id)}</h3>${f("vehicle_number","Vehicle number")}${f("owner_name","Owner name")}${f("phone","Owner phone")}${f("emergency_contact","Emergency contact")}${f("location","City / location")}<div class="act"><button class="btn g" data-act="close">Cancel</button><button class="btn" data-act="save" data-id="${esc(v.id)}">Save changes</button></div>`);},
+ save:async(id)=>{const g=k=>$("e_"+k).value.trim();if(!g("vehicle_number")||!g("owner_name"))return toast("Vehicle number and owner name are required.","err");
+  const {error}=await db.from("vehicles").update({vehicle_number:g("vehicle_number"),owner_name:g("owner_name"),phone:g("phone"),emergency_contact:g("emergency_contact"),location:g("location")}).eq("id",id);
+  if(error)return toast("Update failed: "+error.message,"err");closeM();toast("Vehicle updated.");load();},
+ toggle:async(id)=>{const v=S.v.find(x=>String(x.id)===id),to=v.status==="blocked"?"active":"blocked";if(!confirm((to==="blocked"?"Block ":"Activate ")+v.vehicle_number+"?"))return;
+  const {error}=await db.from("vehicles").update({status:to}).eq("id",id);if(error)return toast("Failed: "+error.message,"err");toast("Vehicle "+to+".");load();},
+ del:(id)=>{const v=S.v.find(x=>String(x.id)===id);modal(`<h3>Delete vehicle</h3><p>This permanently deletes <b>${esc(v.vehicle_number)}</b> with its family links, phones and alerts. Type the vehicle number to confirm.</p><input id="dc" placeholder="${esc(v.vehicle_number)}"><div class="act"><button class="btn g" data-act="close">Cancel</button><button class="btn d" data-act="delgo" data-id="${esc(v.id)}">Delete permanently</button></div>`);},
+ delgo:async(id)=>{const v=S.v.find(x=>String(x.id)===id);if($("dc").value.trim().toUpperCase()!==String(v.vehicle_number).toUpperCase())return toast("The number does not match.","err");
+  const {error}=await db.from("vehicles").delete().eq("id",id);if(error)return toast("Delete failed: "+error.message,"err");closeM();toast("Vehicle deleted.");load();}};
+async function setOrder(id,status,note){const {error}=await db.from("sticker_orders").update({status,admin_note:note}).eq("id",id).eq("status","pending");
+ if(error)return toast("Update failed: "+error.message,"err");closeM();toast("Order "+status+".");load();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b.dataset.id,b);const n=e.target.closest("[data-view]");if(n){S.view=n.dataset.view;render();}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){S.q[S.view]=e.target.value;S.page[S.view]=0;draw();}});
+document.addEventListener("change",e=>{if(e.target.id==="f"){S.f[S.view]=e.target.value;S.page[S.view]=0;draw();}});
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click();});
+(async()=>{const u=await isAdmin();if(u)enter(u);})();
+</script></body></html>
