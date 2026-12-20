@@ -19,7 +19,7 @@ aside .me{margin-top:auto;padding:10px;font-size:12px;border-top:1px solid #1f2c
 main{padding:22px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.top h1{margin:0;font-size:22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.card small{color:var(--mut)}.card strong{display:block;font-size:26px;margin-top:4px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h3{margin:0 0 10px;font-size:15px}
+.card label{display:block;font-weight:600;margin:10px 0 4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h3{margin:0 0 10px;font-size:15px}
 .bar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.bar input{max-width:280px}.bar select{max-width:170px}
 .tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:720px}
 th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
@@ -35,7 +35,7 @@ th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vert
 <input id="em" type="email" placeholder="Admin email" autocomplete="username"><div style="height:8px"></div><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
 <div style="height:12px"></div><button class="btn" style="width:100%" id="go">Sign in</button><p id="lmsg" style="color:#991b1b"></p></div></div>
 <div id="app" class="hidden"><aside><div class="logo">WOLVEX <b>RESCUE</b></div>
-<button class="nv" data-view="dash">Dashboard</button><button class="nv" data-view="orders">Sticker Orders <span class="pill" id="pc">0</span></button><button class="nv" data-view="vehicles">Vehicles</button><button class="nv" data-view="alerts">Emergency Alerts</button>
+<button class="nv" data-view="dash">Dashboard</button><button class="nv" data-view="orders">Sticker Orders <span class="pill" id="pc">0</span></button><button class="nv" data-view="vehicles">Vehicles</button><button class="nv" data-view="alerts">Emergency Alerts</button><button class="nv" data-view="pricing">Pricing &amp; Discount</button>
 <div class="me"><div id="who"></div><button class="btn g s" style="margin-top:8px" data-act="logout">Sign out</button></div></aside>
 <main><div class="top"><h1 id="ttl"></h1><div><button class="btn g" data-act="exp">Export CSV</button> <button class="btn" data-act="refresh">Refresh</button></div></div><div id="content"></div></main></div>
 <div id="modal" class="hidden"></div><div id="toast"></div>
@@ -45,7 +45,7 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=d=>d?new Date(d).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}):"—";
 const rs=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
-const S={v:[],o:[],a:[],em:{},view:"dash",page:{},q:{},f:{}};const TITLES={dash:"Dashboard",orders:"Sticker Orders",vehicles:"Vehicles",alerts:"Emergency Alerts"};
+const S={v:[],o:[],a:[],set:null,em:{},view:"dash",page:{},q:{},f:{}};const TITLES={dash:"Dashboard",orders:"Sticker Orders",vehicles:"Vehicles",alerts:"Emergency Alerts",pricing:"Pricing & Discount"};
 const TL={both:"Online + Offline",online:"Online",offline:"Offline"};
 const DM={pdf:"Customer prints it (PDF)",post:"📦 We print + DELIVER"};
 function toast(m,t){const d=document.createElement("div");d.textContent=m;if(t)d.className=t;$("toast").appendChild(d);setTimeout(()=>d.remove(),4500);}
@@ -68,13 +68,14 @@ $("go").onclick=async()=>{$("lmsg").textContent="Checking…";const {error}=awai
  if(error){$("lmsg").textContent=error.message;return;}const u=await isAdmin();if(!u){await db.auth.signOut();return;}$("lmsg").textContent="";enter(u);};
 async function load(){
  const q=(t,o)=>db.from(t).select("*").order(o,{ascending:false}).limit(1000);
- const [v,o,a,em]=await Promise.all([q("vehicles","id"),q("sticker_orders","created_at"),q("alerts","created_at"),db.rpc("admin_owner_emails")]);
+ const [v,o,a,em,st]=await Promise.all([q("vehicles","id"),q("sticker_orders","created_at"),q("alerts","created_at"),db.rpc("admin_owner_emails"),db.from("app_settings").select("*").eq("id",1).maybeSingle()]);
+ S.set=st.data||null;S.setErr=st.error?st.error.message:"";
  S.em={};(em.data||[]).forEach(x=>S.em[x.id]=x.email);if(em.error)toast("Owner emails: run sticker_orders_v2.sql ("+em.error.message+")","err");
  [v,o,a].forEach((r,i)=>r.error&&toast(["Vehicles","Orders","Alerts"][i]+": "+r.error.message,"err"));
  S.v=v.data||[];S.o=o.data||[];S.a=a.data||[];render();}
 function render(){document.querySelectorAll(".nv").forEach(b=>b.classList.toggle("on",b.dataset.view===S.view));
  $("ttl").textContent=TITLES[S.view];$("pc").textContent=S.o.filter(o=>o.status==="pending").length;$("pc").classList.toggle("hidden",!+$("pc").textContent);
- $("content").innerHTML=({dash,orders,vehicles,alerts})[S.view]();if(S.view!=="dash")draw();}
+ $("content").innerHTML=({dash,orders,vehicles,alerts,pricing})[S.view]();if(["orders","vehicles","alerts"].includes(S.view))draw();}
 function rowsFor(view){const q=(S.q[view]||"").toLowerCase(),f=S.f[view]||"all";
  if(view==="orders")return S.o.filter(o=>(f==="all"||o.status===f)&&JSON.stringify([o.txn_id,o.sender_name,o.sender_phone,o.customer_city,o.customer_cnic,o.placement,vno(o.vehicle_id)]).toLowerCase().includes(q));
  if(view==="vehicles")return S.v.filter(v=>(f==="all"||(v.status||"active")===f)&&JSON.stringify([v.vehicle_number,v.owner_name,v.phone,v.emergency_contact,v.location]).toLowerCase().includes(q));
@@ -89,6 +90,27 @@ function draw(){const view=S.view,rows=rowsFor(view),per=20,pages=Math.max(1,Mat
  $("tbl").innerHTML=`<div class="tw"><table><thead><tr>${HEAD[view].map(h=>"<th>"+h+"</th>").join("")}</tr></thead><tbody>${sl.length?sl.map(r=>"<tr>"+cells(view,r).map(c=>"<td>"+c+"</td>").join("")+"</tr>").join(""):`<tr><td colspan="9" class="mut">No records found.</td></tr>`}</tbody></table></div>
  <div class="pg"><span>${rows.length} records</span><button class="btn g s" data-act="pg" data-id="-1" ${pg<=0?"disabled":""}>‹ Prev</button><span>${pg+1} / ${pages}</span><button class="btn g s" data-act="pg" data-id="1" ${pg>=pages-1?"disabled":""}>Next ›</button></div>`;}
 function bar(view,opts){return `<div class="bar"><input id="q" placeholder="Search…" value="${esc(S.q[view]||"")}"><select id="f">${opts.map(o=>`<option value="${o}" ${(S.f[view]||"all")===o?"selected":""}>${o==="all"?"All":o[0].toUpperCase()+o.slice(1)}</option>`).join("")}</select></div><div id="tbl"></div>`;}
+const DEF_SET={delivery_charge:300,discount:{enabled:true,percent:20,slots:50},sizes:{landscape:{w:120,h:50},portrait:{w:100,h:140},square:{w:80,h:80}},prices:{landscape:{pdf:{online:250,offline:150,both:350},post:{online:450,offline:400,both:800}},portrait:{pdf:{online:250,offline:150,both:350},post:{online:450,offline:400,both:800}},square:{pdf:{online:250,offline:150,both:350},post:{online:450,offline:400,both:800}}}};
+const DESIGNS=[["portrait","Tall sticker","Car windshield, Rickshaw back"],["landscape","Wide sticker","Bike tank, Helmet side"],["square","Square sticker","School bag, Key tag"]];
+function pricing(){
+ if(S.setErr||!S.set)return `<div class="card"><h3>Pricing is not set up yet</h3><p>Run <b>settings.sql</b> once in Supabase (SQL Editor). Then press Refresh.</p><p class="mut">${esc(S.setErr||"The app_settings table has no data.")}</p></div>`;
+ const c=S.set.data,n=(id,v,ex="")=>`<input id="${id}" type="number" min="0" step="1" value="${esc(v)}" style="width:92px" ${ex}>`;
+ const used=new Set(S.o.filter(o=>o.discount_percent>0&&o.status!=="rejected").map(o=>o.owner_id)).size;
+ const rows=DESIGNS.map(([k,name,use])=>{const p=c.prices[k],sz=c.sizes[k];return `<tr><td><b>${name}</b><br><span class="mut">${use}</span></td>
+  <td>${n("w_"+k,sz.w,'min="60" max="300"')} × ${n("h_"+k,sz.h,'min="30" max="300"')}<br><span class="mut">width × height (mm)</span></td>
+  <td>${n("p_"+k+"_pdf_online",p.pdf.online)}</td><td>${n("p_"+k+"_pdf_offline",p.pdf.offline)}</td><td>${n("p_"+k+"_pdf_both",p.pdf.both)}</td>
+  <td>${n("p_"+k+"_post_online",p.post.online)}</td><td>${n("p_"+k+"_post_offline",p.post.offline)}</td><td>${n("p_"+k+"_post_both",p.post.both)}</td></tr>`}).join("");
+ return `<div class="card" style="margin-bottom:14px"><h3>Sticker prices (Rs. per order)</h3>
+ <p class="mut" style="margin-top:0">"Print it myself" = customer gets the PDF and prints it. "We deliver" = you print and send it (delivery charge is added below). Put <b>0</b> to stop orders for a price.</p>
+ <div class="tw"><table style="min-width:900px"><thead><tr><th rowspan="2">Design</th><th rowspan="2">Size</th><th colspan="3">Print it myself (PDF)</th><th colspan="3">We print and deliver</th></tr><tr><th>Online</th><th>Offline</th><th>Both</th><th>Online</th><th>Offline</th><th>Both</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="mut">Keep each size in the same shape as the design (tall 100×140, wide 120×50, square 80×80), or the design will look stretched.</p></div>
+ <div class="grid2"><div class="card"><h3>Delivery</h3><label>Delivery charge (Rs., added once per delivered order)</label>${n("delc",c.delivery_charge)}</div>
+ <div class="card"><h3>Launch discount</h3><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="disc_on" style="width:auto" ${c.discount.enabled?"checked":""}> Discount is on</label>
+ <label>Discount (%)</label>${n("disc_pct",c.discount.percent,'max="90"')}
+ <label>For the first how many customers?</label>${n("disc_slots",c.discount.slots)}
+ <p class="mut">Used so far: <b>${used}</b> of ${esc(c.discount.slots)}. The discount is on the sticker only, never on delivery. Each customer gets it on their first order.</p></div></div>
+ <div class="act"><span class="mut" style="margin-right:auto;align-self:center">Last saved: ${fmt(S.set.updated_at)}</span><button class="btn" data-act="savepr">Save changes</button></div>
+ <p class="mut">Changes apply to new orders straight away. Orders already placed keep the price the customer paid.</p>`;}
 const orders=()=>bar("orders",["all","pending","approved","rejected"]),vehicles=()=>bar("vehicles",["all","active","blocked"]),alerts=()=>bar("alerts",["all","sos","scan"]);
 function dash(){const pend=S.o.filter(o=>o.status==="pending"),appr=S.o.filter(o=>o.status==="approved"),today=new Date().toDateString();
  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {l:d.toLocaleDateString("en-GB",{weekday:"short"}),n:S.a.filter(a=>new Date(a.created_at).toDateString()===d.toDateString()).length};});
@@ -104,7 +126,7 @@ $("modal").onclick=e=>{if(e.target===$("modal"))closeM();};
 const ACT={
  refresh:()=>load(),logout:async()=>{await db.auth.signOut();location.reload();},
  pg:(id)=>{S.page[S.view]=(S.page[S.view]||0)+Number(id);draw();},
- exp:()=>{if(S.view==="dash")return toast("Open Orders, Vehicles or Alerts to export.");const rows=rowsFor(S.view).map(r=>{const c={...r};delete c.cnic_path;delete c.customer_cnic;return c;});if(!rows.length)return toast("Nothing to export.");
+ exp:()=>{if(S.view==="dash"||S.view==="pricing")return toast("Open Orders, Vehicles or Alerts to export.");const rows=rowsFor(S.view).map(r=>{const c={...r};delete c.cnic_path;delete c.customer_cnic;return c;});if(!rows.length)return toast("Nothing to export.");
   const keys=Object.keys(rows[0]),csv=[keys.join(",")].concat(rows.map(r=>keys.map(k=>'"'+String(r[k]==null?"":r[k]).replace(/"/g,'""')+'"').join(","))).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="wolvex-"+S.view+".csv";a.click();},
  review:async(id)=>{const o=S.o.find(x=>String(x.id)===id);if(!o)return;let img="";
@@ -128,6 +150,11 @@ const ACT={
   if(error)return toast("Update failed: "+error.message,"err");closeM();toast("Vehicle updated.");load();},
  toggle:async(id)=>{const v=S.v.find(x=>String(x.id)===id),to=v.status==="blocked"?"active":"blocked";if(!confirm((to==="blocked"?"Block ":"Activate ")+v.vehicle_number+"?"))return;
   const {error}=await db.from("vehicles").update({status:to}).eq("id",id);if(error)return toast("Failed: "+error.message,"err");toast("Vehicle "+to+".");load();},
+ savepr:async()=>{const g=id=>Math.round(+$(id).value);const c={delivery_charge:g("delc"),discount:{enabled:$("disc_on").checked,percent:g("disc_pct"),slots:g("disc_slots")},sizes:{},prices:{}};
+  for(const [k] of DESIGNS){c.sizes[k]={w:g("w_"+k),h:g("h_"+k)};c.prices[k]={pdf:{},post:{}};
+   for(const m of ["pdf","post"])for(const t of ["online","offline","both"])c.prices[k][m][t]=g("p_"+k+"_"+m+"_"+t);}
+  const bad=[...document.querySelectorAll("#content input[type=number]")].find(i=>i.value===""||+i.value<0||isNaN(+i.value));if(bad)return toast("Please fill every box with a number (0 or more).","err");
+  const {error}=await db.from("app_settings").upsert({id:1,data:c});if(error)return toast("Save failed: "+error.message,"err");toast("Saved. The website now uses these prices.");load();},
  del:(id)=>{const v=S.v.find(x=>String(x.id)===id);modal(`<h3>Delete vehicle</h3><p>This permanently deletes <b>${esc(v.vehicle_number)}</b> with its family links, phones and alerts. Type the vehicle number to confirm.</p><input id="dc" placeholder="${esc(v.vehicle_number)}"><div class="act"><button class="btn g" data-act="close">Cancel</button><button class="btn d" data-act="delgo" data-id="${esc(v.id)}">Delete permanently</button></div>`);},
  delgo:async(id)=>{const v=S.v.find(x=>String(x.id)===id);if($("dc").value.trim().toUpperCase()!==String(v.vehicle_number).toUpperCase())return toast("The number does not match.","err");
   const {error}=await db.from("vehicles").delete().eq("id",id);if(error)return toast("Delete failed: "+error.message,"err");closeM();toast("Vehicle deleted.");load();}};
