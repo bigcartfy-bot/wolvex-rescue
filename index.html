@@ -888,14 +888,14 @@ setLanguage=function(lang){_sl(lang);isUr=lang==="ur";document.documentElement.l
 const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // ===== Videos: put the YouTube video ID in yt (the part after v= in the link), or a file path in mp4 =====
 const VIDEOS=[
- {title:"What is Wolvex Rescue?",ur:"وولویکس ریسکیو کیا ہے؟",desc:"A short look at how one scan can reach your family.",descUr:"مختصر ویڈیو: ایک اسکین کیسے آپ کے گھر والوں تک پہنچتا ہے۔",yt:"",mp4:""},
- {title:"Register, order and pay",ur:"رجسٹر کریں، آرڈر دیں اور ادائیگی کریں",desc:"Create your account, add your vehicle, choose a sticker and pay with JazzCash.",descUr:"اکاؤنٹ بنائیں، گاڑی شامل کریں، اسٹیکر چنیں اور جیز کیش سے ادائیگی کریں۔",yt:"",mp4:""},
- {title:"Stick it and set up family alerts",ur:"اسٹیکر لگائیں اور فیملی الرٹ چالو کریں",desc:"Where to place the sticker and how your family turns on alerts.",descUr:"اسٹیکر کہاں لگائیں اور گھر والے الرٹ کیسے چالو کریں۔",yt:"",mp4:""},
- {title:"Found a Wolvex QR? What to do",ur:"وولویکس QR ملے تو کیا کریں؟",desc:"How anyone can scan, send an alert and call for help.",descUr:"کوئی بھی اسکین کرکے الرٹ بھیج سکتا ہے اور مدد کو بلا سکتا ہے۔",yt:"",mp4:""}
+ {title:"What is Wolvex Rescue?",ur:"وولویکس ریسکیو کیا ہے؟",desc:"A short look at how one scan can reach your family.",descUr:"مختصر ویڈیو: ایک اسکین کیسے آپ کے گھر والوں تک پہنچتا ہے۔",yt:"",mp4:"videos/Wolvex_Rescue_Intro.mp4"},
+ {title:"Register, order and pay",ur:"رجسٹر کریں، آرڈر دیں اور ادائیگی کریں",desc:"Create your account, add your vehicle, choose a sticker and pay with JazzCash.",descUr:"اکاؤنٹ بنائیں، گاڑی شامل کریں، اسٹیکر چنیں اور جیز کیش سے ادائیگی کریں۔",yt:"",mp4:"videos/Wolvex_Register_Order_Pay.mp4"},
+ {title:"Stick it and set up family alerts",ur:"اسٹیکر لگائیں اور فیملی الرٹ چالو کریں",desc:"Where to place the sticker and how your family turns on alerts.",descUr:"اسٹیکر کہاں لگائیں اور گھر والے الرٹ کیسے چالو کریں۔",yt:"",mp4:"videos/Wolvex_Stick_and_Family_Alerts.mp4"},
+ {title:"Found a Wolvex QR? What to do",ur:"وولویکس QR ملے تو کیا کریں؟",desc:"How anyone can scan, send an alert and call for help.",descUr:"کوئی بھی اسکین کرکے الرٹ بھیج سکتا ہے اور مدد کو بلا سکتا ہے۔",yt:"",mp4:"videos/Wolvex_Found_a_QR.mp4"}
 ];
 function renderVideos(){
  const g=document.getElementById("videoGrid");if(!g)return;
- g.innerHTML=VIDEOS.map((v,i)=>`<div class="gc"><div class="vbox" data-i="${i}">${v.yt?`<img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.yt)}/hqdefault.jpg" alt=""><span class="play">▶</span>`:(v.mp4?'<span class="play">▶</span>':'<span class="soon" data-ur="جلد آ رہی ہے">Coming soon</span>')}</div><h3 data-ur="${v.ur}">${esc(v.title)}</h3><p data-ur="${v.descUr}">${esc(v.desc)}</p></div>`).join("");
+ g.innerHTML=VIDEOS.map((v,i)=>`<div class="gc"><div class="vbox" data-i="${i}">${v.yt?`<img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.yt)}/hqdefault.jpg" alt=""><span class="play">▶</span>`:(v.mp4?`<video src="${esc(v.mp4)}#t=6" preload="metadata" muted playsinline style="width:100%;height:100%;object-fit:cover;pointer-events:none;display:block"></video><span class="play">▶</span>`:'<span class="soon" data-ur="جلد آ رہی ہے">Coming soon</span>')}</div><h3 data-ur="${v.ur}">${esc(v.title)}</h3><p data-ur="${v.descUr}">${esc(v.desc)}</p></div>`).join("");
  g.querySelectorAll(".vbox").forEach(b=>b.onclick=()=>{const v=VIDEOS[b.dataset.i];
   if(v.yt)b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   else if(v.mp4)b.innerHTML=`<video src="${esc(v.mp4)}" controls autoplay playsinline></video>`;
