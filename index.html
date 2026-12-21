@@ -106,6 +106,19 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
 .light .gc a:not(.btn):not(.wabtn){color:#0b1220}.light .gc .btn.o{background:#fff}
 @media(max-width:860px){nav .wrap{flex-wrap:wrap;height:auto;padding:10px 20px 6px}.links{display:flex!important;order:3;width:100%;overflow-x:auto;gap:18px;padding:4px 0 6px;white-space:nowrap}}
 /* ---- top slider (discount + offers) ---- */
+.pst{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+.pst div{background:#0b1220;border:1px solid #2a3350;border-radius:14px;padding:14px 16px;font-size:14px;color:#c3cde0}
+.pst b{display:block;color:#fff;font-size:15px;margin-bottom:4px}.pst i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#d62828;color:#fff;font-weight:800;margin-bottom:6px}
+.prc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.prc .pc{background:#0b1220;border:1px solid #2a3350;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.prc .pc img{width:100%;max-height:190px;object-fit:contain;border-radius:8px;background:#fff1}
+.prc h3{margin:0;font-size:17px;color:#fff}.prc .sm{color:#9aa6c0;font-size:13px;margin:0}
+.prc table{width:100%;border-collapse:collapse;font-size:13px;color:#e6ecf8}
+.prc th{font-weight:600;color:#9aa6c0;font-size:11px;text-align:center;padding:4px 2px}.prc td{padding:7px 2px;text-align:center;border-top:1px solid #2a3350}
+.prc td:first-child{text-align:left;font-size:12px;color:#c3cde0}.prc td b{color:#ffd400;font-size:13px;white-space:nowrap}
+.prc button{margin:0;width:100%}
+.pnote{margin-top:14px;font-size:13px;color:#9aa6c0;text-align:center;line-height:1.8}
+@media(max-width:860px){.pst,.prc{grid-template-columns:1fr}}
 #hslider{position:relative;overflow:hidden;background:linear-gradient(100deg,#7a0a10,#c8101a 55%,#e5242c);color:#fff;border-bottom:3px solid #ffd400}
 #hslider .sl{display:none;align-items:center;justify-content:center;gap:26px;padding:8px 40px;min-height:70px;animation:slin .6s ease}
 #hslider .sl.on{display:flex}
@@ -235,12 +248,7 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
 <section id="products" class="s"><div class="wrap">
  <div class="eyebrow" data-ur="اسٹیکر کے ڈیزائن">Sticker designs</div><h2 class="t" data-ur="جہاں لگانا ہو اسی کے مطابق چنیں">Made for where you stick it</h2>
  <p class="sub" data-ur="ہر جگہ کا اپنا سائز ہے۔ آن لائن QR، آف لائن QR، یا دونوں الگ الگ اسٹیکر کی صورت میں منگوائیں۔">Every place has its own size. Order the online QR, the offline QR, or both as separate stickers.</p>
- <div class="grid">
-  <div class="gc"><img class="tp" src="stickers/landscape.jpg" alt="" loading="lazy" onerror="this.remove()"><h3 data-ur="ہیلمٹ اور بائیک · 12×5 سینٹی میٹر">Helmet &amp; bike · 12×5 cm</h3><p data-ur="ہیلمٹ کا سائیڈ یا بائیک کی ٹینکی۔">Side of the helmet or the bike tank.</p></div>
-  <div class="gc"><img class="tp" src="stickers/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><h3 data-ur="رکشہ اور گاڑی · 10×14 سینٹی میٹر">Rickshaw &amp; car · 10×14 cm</h3><p data-ur="رکشے کا پچھلا پینل یا گاڑی کی ونڈ شیلڈ۔">Rickshaw back panel or car windshield.</p></div>
-  <div class="gc"><img class="tp" src="stickers/square.jpg" alt="" loading="lazy" onerror="this.remove()"><h3 data-ur="اسکول بیگ اور چابیاں · 8×8 سینٹی میٹر">School bag &amp; keys · 8×8 cm</h3><p data-ur="بیگ کی باہر کی جیب یا چابی کا ٹیگ۔">Outside bag pocket or key tag.</p></div>
- </div>
- <p class="note" data-ur="قیمت آرڈر کے وقت نظر آتی ہے۔ آن لائن اور آف لائن QR کے اسٹیکر الگ الگ صفحات پر پرنٹ ہوتے ہیں۔">The price is shown when you order. Online and offline QR stickers print on separate pages.</p>
+ <div id="priceBox"></div>
 </div></section>
 
 <section id="why" class="s light"><div class="wrap">
@@ -419,6 +427,14 @@ const TYPE_LABEL={both:"Online + Offline (2 stickers)",online:"Online QR sticker
 const basePrice=(type,method,t)=>+((((PRICES[t]||{})[method])||{})[type])||0;
 const dims=t=>TEMPLATES[t].w/10+"×"+TEMPLATES[t].h/10+" cm";
 const placeLabel=p=>p.label+" ("+dims(p.t)+")";
+const SHAPE_EN={portrait:"Tall",landscape:"Wide",square:"Square"},SHAPE_UR={portrait:"کھڑا (لمبا)",landscape:"چوڑا",square:"چوکور"};
+const sizeLine=t=>{const T=TEMPLATES[t];return U("Size: ","سائز: ")+T.w/10+" × "+T.h/10+" cm · "+(isUr?SHAPE_UR[t]:SHAPE_EN[t])+" ("+(T.w/25.4).toFixed(1)+" × "+(T.h/25.4).toFixed(1)+" in)";};
+// A small picture drawn to real proportions, next to an ATM card (8.6 × 5.4 cm) so the customer can feel the size
+function sizeCard(t){const T=TEMPLATES[t],k=1.15,w=T.w*k,h=T.h*k,cw=85.6*k,ch=54*k;
+ return `<div style="display:flex;align-items:flex-end;gap:18px;margin:10px 0;padding:12px;background:#0b1220;border:1px solid #2a3350;border-radius:12px">
+  <div style="text-align:center"><img src="${T.img}" style="width:${w}px;height:${h}px;display:block;border-radius:4px;box-shadow:0 4px 14px #0008"><div class="small" style="margin-top:4px">${T.w/10} × ${T.h/10} cm</div></div>
+  <div style="text-align:center"><div style="width:${cw}px;height:${ch}px;border-radius:5px;background:linear-gradient(135deg,#59647f,#2a3350);display:grid;place-items:center;font-size:11px;color:#dfe6f5">${U("ATM card","اے ٹی ایم کارڈ")}</div><div class="small" style="margin-top:4px">8.6 × 5.4 cm</div></div>
+  <div class="small" style="flex:1;align-self:center;font-weight:700;color:#fff">${sizeLine(t)}<br><span style="font-weight:400;color:#9aa6c0">${U("Drawn to scale next to a bank card.","بینک کارڈ کے ساتھ اصل تناسب میں۔")}</span></div></div>`;}
 const tplOf=o=>{const p=PLACES.find(x=>String(o.placement||"").startsWith(x.label));return p?p.t:(o.size_mm>=120?"landscape":o.size_mm>=100?"portrait":"square");};
 
 function offlineText(v){
@@ -502,6 +518,7 @@ function previewOrder(v,order,sample){
  o.style.cssText="position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px";
  const b=document.createElement("div");
  b.style.cssText="background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden";
+ const hd=document.createElement("div");hd.style.cssText="background:#d62828;color:#fff;padding:10px 14px;font-weight:800;text-align:center";hd.textContent=sizeLine(tplOf(order));
  const fr=document.createElement("iframe");
  fr.srcdoc=orderDoc(v,order,sample);
  fr.style.cssText="border:0;flex:1;min-height:440px;width:100%;background:#fff";
@@ -509,7 +526,7 @@ function previewOrder(v,order,sample){
  bar.style.cssText="display:flex;gap:8px;padding:10px;background:#0b1220";
  const cb=document.createElement("button");cb.textContent=U("Close","بند کریں");cb.className="o";cb.style.cssText="margin:0;flex:1";cb.onclick=()=>o.remove();
  if(!sample){const pb=document.createElement("button");pb.textContent=U("Print / Save PDF","پرنٹ / PDF محفوظ کریں");pb.style.cssText="margin:0;flex:1";pb.onclick=()=>{fr.contentWindow.focus();fr.contentWindow.print()};bar.append(pb);}
- bar.append(cb);b.append(fr,bar);o.append(b);
+ bar.append(cb);b.append(hd,fr,bar);o.append(b);
  o.onclick=e=>{if(e.target===o)o.remove()};
  document.body.appendChild(o);
 }
@@ -517,6 +534,28 @@ function zoomImg(src){const o=document.createElement("div");o.style.cssText="pos
 const U=(e,u)=>isUr?u:e;
 const PLACE_UR={car:"کار — ونڈ اسکرین",bike:"بائیک — ٹینک یا ہیلمٹ",helmet:"ہیلمٹ — ہیلمٹ کی سائیڈ",bag:"اسکول بیگ — باہر والی جیب",keys:"چابیاں — کی ٹیگ",rickshaw:"رکشہ — پیچھے والا پینل"};
 const TYPE_UR={both:"آن لائن + آف لائن (2 اسٹیکر)",online:"آن لائن QR اسٹیکر",offline:"آف لائن QR اسٹیکر"};
+// ---- Public price list + free sample preview (visible before login and before paying) ----
+const DESIGN_INFO={landscape:{en:"Helmet & bike",ur:"ہیلمٹ اور بائیک",use:"Side of the helmet or the bike tank.",useUr:"ہیلمٹ کا سائیڈ یا بائیک کی ٹینکی۔",pl:"helmet"},
+ portrait:{en:"Rickshaw & car",ur:"رکشہ اور گاڑی",use:"Rickshaw back panel or car windshield.",useUr:"رکشے کا پچھلا پینل یا گاڑی کی ونڈ شیلڈ۔",pl:"car"},
+ square:{en:"School bag & keys",ur:"اسکول بیگ اور چابیاں",use:"Outside bag pocket or key tag.",useUr:"بیگ کی باہر کی جیب یا چابی کا ٹیگ۔",pl:"bag"}};
+function sampleSticker(t){const P=PLACES.find(x=>x.id===DESIGN_INFO[t].pl);
+ previewOrder({id:1234,vehicle_number:"KHI-1234",owner_name:"Sample Owner",phone:"0300 0000000",emergency_contact:"0300 1111111, 0300 2222222, 0300 3333333"},{placement:placeLabel(P),size_mm:TEMPLATES[t].w,qr_type:"both"},true);}
+function renderPricing(){const box=$("priceBox");if(!box)return;
+ const rs=n=>+n>0?"Rs. "+(+n).toLocaleString("en-US"):"—";
+ const steps=`<div class="pst"><div><i>1</i><b>${U("See a free sample","مفت نمونہ دیکھیں")}</b>${U("Check the design, size and shape before you pay anything.","پیسے دینے سے پہلے ڈیزائن، سائز اور شکل دیکھ لیں۔")}</div>
+  <div><i>2</i><b>${U("Pay with JazzCash","جیز کیش سے ادائیگی")}</b>${U("Send the amount to our business Till ID and submit your details.","ہمارے بزنس Till ID پر رقم بھیجیں اور تفصیلات جمع کریں۔")}</div>
+  <div><i>3</i><b>${U("We verify, then you get it","تصدیق کے بعد اسٹیکر ملے گا")}</b>${U("After we check your payment, download the PDF, print it, or get it delivered.","ہم ادائیگی چیک کر لیں تو PDF ڈاؤن لوڈ کریں، پرنٹ کریں یا گھر منگوائیں۔")}</div></div>`;
+ const cards=["portrait","landscape","square"].map(t=>{const T=TEMPLATES[t],d=DESIGN_INFO[t],P=PRICES[t]||{};const g=(m,k)=>rs(((P[m]||{})[k]));
+  return `<div class="pc"><img src="${T.img}" alt="" loading="lazy"><h3>${isUr?d.ur:d.en} · <span dir="ltr" style="unicode-bidi:isolate">${T.w/10}×${T.h/10} cm</span></h3><p class="sm">${isUr?d.useUr:d.use}</p>
+  <table><thead><tr><th></th><th>${U("Online QR","آن لائن QR")}</th><th>${U("Offline QR","آف لائن QR")}</th><th>${U("Both (2 stickers)","دونوں (2 اسٹیکر)")}</th></tr></thead><tbody>
+   <tr><td>${U("Print it yourself (PDF)","خود پرنٹ (PDF)")}</td><td><b>${g("pdf","online")}</b></td><td><b>${g("pdf","offline")}</b></td><td><b>${g("pdf","both")}</b></td></tr>
+   <tr><td>${U("We print &amp; deliver","ہم پرنٹ کر کے بھیجیں")}</td><td><b>${g("post","online")}</b></td><td><b>${g("post","offline")}</b></td><td><b>${g("post","both")}</b></td></tr></tbody></table>
+  <button data-ps="${t}">${U("👁 View free sample","👁 مفت نمونہ دیکھیں")}</button></div>`;}).join("");
+ box.innerHTML=steps+`<div class="prc">${cards}</div>
+  <p class="pnote">${U("Delivery charge: Rs. "+DELIVERY_CHARGE+" per order (only for \"We print &amp; deliver\"). The sample has a SAMPLE mark; your real sticker has your own QR.","ڈیلیوری چارج: Rs. "+DELIVERY_CHARGE+" فی آرڈر (صرف \"ہم پرنٹ کر کے بھیجیں\" پر)۔ نمونے پر SAMPLE لکھا ہے، آپ کے اصل اسٹیکر پر آپ کا اپنا QR ہوگا۔")}<br>
+  🎉 ${U("Launch offer: "+DISCOUNT_PERCENT+"% off the sticker price for the first "+DISC_SLOTS+" customers.",DISC_SLOTS+" گاہکوں کو اسٹیکر کی قیمت پر "+DISCOUNT_PERCENT+"% رعایت۔")}<br>
+  🔒 ${U("You can preview first. The PDF download and printing unlock only after your payment is approved.","پہلے نمونہ دیکھیں۔ PDF ڈاؤن لوڈ اور پرنٹ ادائیگی منظور ہونے کے بعد ہی کھلتے ہیں۔")}</p>`;
+ box.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>sampleSticker(b.dataset.ps));}
 async function renderOrders(v){
  const box=$("ord"+v.id);if(!box)return;
  (window._ordVs=window._ordVs||{})[v.id]=v;
@@ -532,6 +571,7 @@ async function renderOrders(v){
  const id=v.id;
  box.innerHTML=`<h4 style="margin:14px 0 6px">${U("Sticker orders","اسٹیکر آرڈرز")}</h4>`+list+(mine.length?"":"<p class='small'>"+U("No sticker ordered yet. Your QR stickers unlock after your payment is approved.","ابھی کوئی اسٹیکر آرڈر نہیں۔ ادائیگی منظور ہونے کے بعد آپ کے QR اسٹیکر کھل جائیں گے۔")+"</p>")+
   `<label>${U("Where will you stick it?","اسٹیکر کہاں لگائیں گے؟")}</label><select id="op${id}">${PLACES.map(p=>`<option value="${p.id}">${safe(isUr?PLACE_UR[p.id]+" ("+dims(p.t)+")":placeLabel(p))}</option>`).join("")}</select>
+  <div id="osz${id}"></div>
   <label>${U("How do you want your sticker?","آپ اسٹیکر کیسے لینا چاہتے ہیں؟")}</label><select id="om${id}">${METHOD_KEYS.map(k=>`<option value="${k}">${safe(isUr?methodUr(k):methodLabel(k))}</option>`).join("")}</select>
   <label>${U("Sticker type","اسٹیکر کی قسم")}</label><select id="ot${id}">${Object.keys(TYPE_LABEL).map(k=>`<option value="${k}">${isUr?TYPE_UR[k]:TYPE_LABEL[k]}</option>`).join("")}</select>
   <p class="small" id="opr${id}"></p>
@@ -554,7 +594,7 @@ async function renderOrders(v){
   </div>`;
  const calc=()=>{const p=PLACES.find(x=>x.id===$("op"+id).value),type=$("ot"+id).value,method=$("om"+id).value;const base=basePrice(type,method,p.t),del=method==="post"?DELIVERY_CHARGE:0;
   return {p,type,method,base,del,mm:TEMPLATES[p.t].w,amount:Math.round(base*(eligible?(100-DISCOUNT_PERCENT)/100:1))+del};};
- const upd=()=>{const c=calc();$("opr"+id).textContent=c.base===0?U("Price is not set yet. Please WhatsApp us to order.","قیمت ابھی مقرر نہیں۔ آرڈر کے لیے ہمیں واٹس ایپ کریں۔"):
+ const upd=()=>{const c=calc();$("osz"+id).innerHTML=sizeCard(c.p.t);$("opr"+id).textContent=c.base===0?U("Price is not set yet. Please WhatsApp us to order.","قیمت ابھی مقرر نہیں۔ آرڈر کے لیے ہمیں واٹس ایپ کریں۔"):
   U("Price: Rs. ","قیمت: Rs. ")+c.amount+(c.del?U(" (sticker Rs. "+(c.amount-c.del)+" + delivery Rs. "+c.del+")"," (اسٹیکر Rs. "+(c.amount-c.del)+" + ڈیلیوری Rs. "+c.del+")"):"")+(eligible?U(" · includes "+DISCOUNT_PERCENT+"% launch discount on the sticker (was Rs. "+c.base+")"," · اسٹیکر پر "+DISCOUNT_PERCENT+"% لانچ ڈسکاؤنٹ شامل ہے (اصل Rs. "+c.base+")"):"");};
  ["op","ot","om"].forEach(k=>{$(k+id).oninput=upd;$(k+id).onchange=upd;});upd();
  $("ov"+id).onclick=()=>{const c=calc();previewOrder(v,{placement:placeLabel(c.p),size_mm:c.mm,qr_type:c.type},true);};
@@ -601,22 +641,31 @@ async function loadPromo(){ // the slider is visible by default; it is hidden on
    else sl.classList.add("hidden");
   }
  }catch(e){}
- if(window.sliderRefresh)window.sliderRefresh();}
+ renderPricing();if(window.sliderRefresh)window.sliderRefresh();}
 
 
+function authCheck(){
+ const e=($("email").value||"").trim(),pw=$("password").value||"";
+ const ur=(typeof isUr!=="undefined"&&isUr);
+ if(!e||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$("authMsg").textContent=ur?"براہ کرم درست ای میل لکھیں":"Please enter a valid email address.";return null}
+ if(pw.length<6){$("authMsg").textContent=ur?"پاس ورڈ کم از کم 6 حروف کا ہو":"Password must be at least 6 characters.";return null}
+ return {email:e,password:pw};
+}
 async function signup(){
+ const c=authCheck();if(!c)return;
  const {error}=await db.auth.signUp({
-  email:$("email").value,
-  password:$("password").value
+  email:c.email,
+  password:c.password
  });
  $("authMsg").textContent=error?error.message:
  "Account created. Check your email if confirmation is required, then login.";
 }
 
 async function login(){
+ const c=authCheck();if(!c)return;
  const {error}=await db.auth.signInWithPassword({
-  email:$("email").value,
-  password:$("password").value
+  email:c.email,
+  password:c.password
  });
  if(error){
   $("authMsg").textContent=error.message;
@@ -1021,7 +1070,7 @@ function applyLang(){
  busy=false;
 }
 const _sl=setLanguage;
-setLanguage=function(lang){_sl(lang);isUr=lang==="ur";document.documentElement.lang=lang;document.documentElement.dir=isUr?"rtl":"ltr";document.body.classList.toggle("urdu",isUr);applyLang();Object.values(window._ordVs||{}).forEach(v=>{if($("ord"+v.id))renderOrders(v)})};
+setLanguage=function(lang){_sl(lang);isUr=lang==="ur";document.documentElement.lang=lang;document.documentElement.dir=isUr?"rtl":"ltr";document.body.classList.toggle("urdu",isUr);applyLang();renderPricing();Object.values(window._ordVs||{}).forEach(v=>{if($("ord"+v.id))renderOrders(v)})};
 ["result","profile"].forEach(id=>new MutationObserver(applyLang).observe($(id),{childList:true,subtree:true}));
 </script>
 <script>
