@@ -105,6 +105,41 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
 .pol{max-width:820px}.pol h3{margin:26px 0 6px;font-size:18px}.pol p{color:var(--mute);margin:0;font-size:15px}.pol .sub{margin-bottom:10px}.pol .small{margin-top:28px}
 .light .gc a:not(.btn):not(.wabtn){color:#0b1220}.light .gc .btn.o{background:#fff}
 @media(max-width:860px){nav .wrap{flex-wrap:wrap;height:auto;padding:10px 20px 6px}.links{display:flex!important;order:3;width:100%;overflow-x:auto;gap:18px;padding:4px 0 6px;white-space:nowrap}}
+/* ---- top slider (discount + offers) ---- */
+#hslider{position:relative;overflow:hidden;background:linear-gradient(100deg,#7a0a10,#c8101a 55%,#e5242c);color:#fff;border-bottom:3px solid #ffd400}
+#hslider .sl{display:none;align-items:center;justify-content:center;gap:26px;padding:8px 40px;min-height:70px;animation:slin .6s ease}
+#hslider .sl.on{display:flex}
+@keyframes slin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+#hslider .bd{flex:none;width:52px;height:52px;border-radius:50%;background:#ffd400;color:#7a0a10;display:grid;place-content:center;text-align:center;font-weight:900;font-size:17px;line-height:1;box-shadow:0 0 0 5px #fff3,0 8px 24px #0006}
+#hslider .bd small{display:block;font-size:10px;letter-spacing:1px;margin-top:2px}
+#hslider .lt{flex:none;display:flex;align-items:center;gap:12px}
+#hslider .pr{width:165px;text-align:center;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+#hslider .pt{height:8px;border-radius:8px;background:#0005;overflow:hidden;margin-bottom:3px}#hslider .pt i{display:block;height:100%;background:#ffd400;border-radius:8px;transition:width .8s}
+#hslider .rt{flex:none;display:flex;flex-direction:column;gap:6px}
+#hslider a.cta{text-align:center;white-space:nowrap}#hslider a.cta.wa2{background:#25d366;color:#fff}
+#hslider .tx{text-align:center}
+#hslider .u{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic','Noto Sans Arabic',serif;font-size:19px;font-weight:700;direction:rtl;line-height:1.5}
+#hslider .e{font-size:14px;opacity:.95;font-weight:600}
+#hslider .lf{display:inline-block;margin-top:2px;background:#0006;border-radius:99px;padding:1px 12px;font-size:12px;font-weight:700;color:#ffd400}
+#hslider a.cta{flex:none;background:#fff;color:#7a0a10;padding:8px 18px;font-size:14px;border-radius:99px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px #0005}
+#hslider .ar{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#0004;color:#fff;font-size:20px;cursor:pointer;line-height:1}
+#hslider .ar.p{left:12px}#hslider .ar.n{right:12px}#hslider .ar:hover{background:#0008}
+#hslider.one .ar,#hslider.one .dots{display:none}
+#hslider .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+#hslider .dots i{width:8px;height:8px;border-radius:50%;background:#fff6;cursor:pointer}#hslider .dots i.on{background:#ffd400;width:22px;border-radius:8px}
+@media(max-width:720px){#hslider .sl{flex-direction:column;gap:4px;padding:8px 14px 10px}#hslider .lt{width:100%;justify-content:center}#hslider .pr{width:150px}#hslider .rt{flex-direction:row;flex-wrap:wrap;justify-content:center}#hslider .u{font-size:17px}#hslider .e{font-size:13px}#hslider a.cta{padding:6px 16px;font-size:13px}#hslider .ar{width:28px;height:28px}#hslider .ar.p{left:6px}#hslider .ar.n{right:6px}}
+/* ---- footer ---- */
+#siteFooter{background:#050a14;border-top:3px solid var(--or);color:#aab6cc;margin-top:40px}
+#siteFooter .fg{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:34px;padding:46px 0 30px}
+#siteFooter h4{margin:0 0 14px;color:#fff;font-size:15px;letter-spacing:.5px}
+#siteFooter .fl{font-weight:800;font-size:20px;color:#fff;margin-bottom:10px}#siteFooter .fl b{color:var(--rt)}
+#siteFooter p{margin:0 0 8px;font-size:14px;line-height:1.7}
+#siteFooter .ur{direction:rtl;font-family:'Noto Naskh Arabic','Noto Sans Arabic',serif;font-size:15px}
+#siteFooter a{color:#aab6cc;text-decoration:none;display:block;padding:4px 0;font-size:14px}#siteFooter a:hover{color:#fff}
+#siteFooter .pay{display:inline-block;background:#fff1;border:1px solid #fff2;border-radius:8px;padding:6px 12px;margin:2px 6px 2px 0;font-size:13px;color:#fff}
+#siteFooter .fb{border-top:1px solid var(--line);padding:16px 0 22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+#siteFooter .nt{background:#c8101a14;border:1px solid #c8101a44;border-radius:10px;padding:10px 14px;margin-bottom:6px;font-size:13px;color:#e6b4b7}
+@media(max-width:860px){#siteFooter .fg{grid-template-columns:1fr 1fr}}@media(max-width:520px){#siteFooter .fg{grid-template-columns:1fr}}
 .promo{background:#c8101a;color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:14px}
 .vbox{position:relative;aspect-ratio:16/9;background:#0b1220;border-radius:14px;overflow:hidden;cursor:pointer;display:grid;place-items:center;margin-bottom:14px}.vbox img,.vbox iframe,.vbox video{position:absolute;left:0;top:0;width:100%;height:100%;border:0;object-fit:cover}.play{position:relative;width:58px;height:58px;border-radius:50%;background:#c8101a;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 18px #0008}.soon{color:var(--mute);font-weight:700;font-size:14px}
 .gc img.tp{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff;margin-bottom:12px;display:block}
@@ -119,7 +154,17 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
 </div></nav>
 
 <div id="landing">
-<div id="promo" class="promo hidden"><span data-ur="🎉 پہلے 50 گاہکوں کو 20% رعایت!">🎉 First 50 customers get 20% OFF!</span> <b id="promoLeft"></b></div>
+<div id="hslider" aria-label="Offers">
+ <button class="ar p" aria-label="Previous">‹</button><button class="ar n" aria-label="Next">›</button>
+ <div class="sl" id="slDisc">
+  <div class="lt"><div class="bd"><span id="slPct">20%</span><small>OFF</small></div>
+   <div class="pr" id="slBar"><div class="pt"><i id="slFill" style="width:0%"></i></div><span id="slTaken">0 / 50</span></div></div>
+  <div class="tx"><div class="u" id="slUr">🎉 پہلے 50 گاہکوں کو 20% رعایت</div><div class="e" id="slEn">First 50 customers get 20% OFF</div><span class="lf" id="slLeft"></span></div>
+  <div class="rt"><a class="cta" href="#auth">Register now · ابھی رجسٹر کریں</a>
+   <a class="cta wa2" href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue%2C%20I%20want%20to%20order%20a%20sticker" data-wa target="_blank" rel="noopener">WhatsApp order · واٹس ایپ پر آرڈر</a></div>
+ </div>
+ <div class="dots"></div>
+</div>
 <main class="wrap">
  <div class="hero">
   <div>
@@ -251,6 +296,41 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
  <p id="authMsg" class="small"></p>
 </section>
 </div>
+<footer id="siteFooter"><div class="wrap">
+ <div class="fg">
+  <div><div class="fl">▣ WOLVEX <b>RESCUE</b></div>
+   <p>One scan can reach your family. Emergency QR stickers for vehicles, helmets, bags and keys.</p>
+   <p class="ur">ایک اسکین، اور مدد آپ کے گھر والوں تک۔ گاڑی، ہیلمٹ، بیگ اور چابیوں کے لیے ایمرجنسی QR اسٹیکر۔</p></div>
+  <div><h4 data-ur="لنکس">Quick links</h4><a href="#">Home</a><a href="#about">About</a><a href="#how">How it works</a><a href="#products">Products</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a><a href="#policy">Policy</a></div>
+  <div><h4 data-ur="رابطہ">Contact us</h4>
+   <a href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" data-wa target="_blank" rel="noopener">💬 WhatsApp: +92 333 2534188</a>
+   <a href="mailto:wolvexit@gmail.com">✉️ wolvexit@gmail.com</a>
+   <a href="https://www.wolvexrescue.com">🌐 www.wolvexrescue.com</a>
+   <p style="margin-top:6px">📍 Karachi, Pakistan</p></div>
+  <div><h4 data-ur="ادائیگی">We accept</h4><span class="pay">JazzCash</span><span class="pay">Raast QR</span><span class="pay">Any bank or wallet app</span>
+   <p style="margin-top:12px;font-size:13px">Pay to our JazzCash business account and get your sticker after approval.</p>
+   <p class="ur" style="font-size:13px">جیز کیش بزنس اکاؤنٹ میں ادائیگی کریں، منظوری کے بعد اسٹیکر حاصل کریں۔</p></div>
+ </div>
+ <div class="nt">⚠️ Wolvex Rescue helps people reach your family. It does not replace emergency services. In an emergency call Edhi 115 or Rescue 1122. · وولویکس ریسکیو ایمرجنسی سروس کا متبادل نہیں۔</div>
+ <div class="fb"><span>© <span id="fyr">2026</span> Wolvex Rescue. All rights reserved.</span><span><a href="#policy" style="display:inline">Privacy &amp; Use Policy</a> · <a href="#contact" style="display:inline">Contact</a></span></div>
+</div></footer>
+<script>
+(function(){
+ document.getElementById("fyr").textContent=new Date().getFullYear();
+ const el=document.getElementById("hslider");let i=0,timer=0,x0=null;
+ const all=()=>[...el.querySelectorAll(".sl")],vis=()=>all().filter(s=>!s.classList.contains("hidden"));
+ function dots(a){el.querySelector(".dots").innerHTML=a.map((_,k)=>`<i class="${k===i?"on":""}" data-k="${k}"></i>`).join("");}
+ function show(n){const a=vis();if(!a.length){el.classList.add("hidden");return;}el.classList.remove("hidden");el.classList.toggle("one",a.length<2);i=(n+a.length)%a.length;all().forEach(s=>s.classList.remove("on"));a[i].classList.add("on");dots(a);}
+ function play(){clearInterval(timer);timer=setInterval(()=>show(i+1),5500);}
+ el.querySelector(".p").onclick=()=>{show(i-1);play();};el.querySelector(".n").onclick=()=>{show(i+1);play();};
+ el.querySelector(".dots").onclick=e=>{const k=e.target.dataset.k;if(k!=null){show(+k);play();}};
+ el.addEventListener("mouseenter",()=>clearInterval(timer));el.addEventListener("mouseleave",play);
+ el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+ el.addEventListener("touchend",e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){show(i+(d<0?1:-1));play();}x0=null;});
+ window.sliderRefresh=()=>{show(0);play();};
+ window.sliderRefresh();
+})();
+</script>
 
 <div class="wrap">
 <section id="dashboard" class="card hidden">
@@ -285,8 +365,6 @@ select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid 
 </section>
 </div>
 
-<div class="footer" data-ur="© وولویکس ریسکیو | ایمرجنسی گاڑی حفاظت">© Wolvex Rescue | Emergency Vehicle Safety</div>
-<div class="footer" style="padding-top:0;border:0"><a href="mailto:wolvexit@gmail.com">wolvexit@gmail.com</a> · <a data-wa href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" target="_blank" rel="noopener">WhatsApp +92 333 2534188</a> · <a href="#policy" data-ur="پالیسی">Policy</a></div>
 <a class="wa" href="https://wa.me/923332534188?text=Hello%20Wolvex%20Rescue" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <script>
@@ -375,6 +453,44 @@ function orderDoc(v,order,sample){
  .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:${T.w*.25}mm;font-weight:900;color:rgba(200,16,26,.25);transform:rotate(-25deg);pointer-events:none}
  </style></head><body>${pages}</body></html>`;
 }
+// ---- Download the stickers as a real PDF file (no print dialog). One page per QR, page size = sticker size.
+function makePdf(pages){
+ const enc=new TextEncoder(),chunks=[],offs=[];let len=0;
+ const push=b=>{if(typeof b==="string")b=enc.encode(b);chunks.push(b);len+=b.length;};
+ const n=pages.length,total=2+3*n;
+ push("%PDF-1.4\n");
+ offs[1]=len;push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+ offs[2]=len;push("2 0 obj\n<< /Type /Pages /Kids ["+pages.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] /Count "+n+" >>\nendobj\n");
+ pages.forEach((pg,i)=>{const P=3+3*i,C=4+3*i,I=5+3*i,w=pg.w.toFixed(2),h=pg.h.toFixed(2);
+  offs[P]=len;push(P+" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+w+" "+h+"] /Resources << /XObject << /Im0 "+I+" 0 R >> >> /Contents "+C+" 0 R >>\nendobj\n");
+  const cs="q "+w+" 0 0 "+h+" 0 0 cm /Im0 Do Q";
+  offs[C]=len;push(C+" 0 obj\n<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream\nendobj\n");
+  offs[I]=len;push(I+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+pg.pw+" /Height "+pg.ph+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+pg.jpg.length+" >>\nstream\n");
+  push(pg.jpg);push("\nendstream\nendobj\n");});
+ const xr=len;let x="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";
+ for(let i=1;i<=total;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+ push(x+"trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF");
+ return new Blob(chunks,{type:"application/pdf"});
+}
+async function downloadOrder(v,order){
+ const T=TEMPLATES[tplOf(order)],kinds=order.qr_type==="both"?["online","offline"]:[order.qr_type];
+ const DPI=300,pw=Math.round(T.w/25.4*DPI),ph=Math.round(T.h/25.4*DPI);
+ const bg=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=T.img;});
+ const [x0,y0,x1,y1]=T.box,side=Math.min((x1-x0)*pw,(y1-y0)*ph)*0.92;
+ const pages=[];
+ for(const k of kinds){
+  const c=document.createElement("canvas");c.width=pw;c.height=ph;const g=c.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,pw,ph);g.imageSmoothingQuality="high";g.drawImage(bg,0,0,pw,ph);
+  const q=qrCanvas(k==="online"?SITE_URL+"/?id="+v.id:offlineText(v));
+  g.imageSmoothingEnabled=false;g.drawImage(q,(x0+x1)/2*pw-side/2,(y0+y1)/2*ph-side/2,side,side);
+  const b64=c.toDataURL("image/jpeg",0.97).split(",")[1],bin=atob(b64),jpg=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+  pages.push({w:T.w/25.4*72,h:T.h/25.4*72,pw,ph,jpg});
+ }
+ const blob=makePdf(pages),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="Wolvex-"+String(v.vehicle_number||"sticker").replace(/[^A-Za-z0-9]+/g,"-")+"-"+kinds.join("-")+".pdf";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+}
 function printOrder(v,order){
  const w=window.open("","_blank");
  if(!w){alert("Please allow pop-ups to print");return;}
@@ -412,7 +528,7 @@ async function renderOrders(v){
  const eligible=(rl.data||0)>0&&!all.some(o=>o.status!=="rejected");
  const badge=o=>o.status==="approved"?U("✅ Approved","✅ منظور"):o.status==="rejected"?U("❌ Rejected","❌ مسترد")+(o.admin_note?": "+safe(o.admin_note):""):U("⏳ Waiting for admin approval","⏳ ایڈمن کی منظوری کا انتظار");
  const plU=o=>{const p=PLACES.find(x=>String(o.placement||"").startsWith(x.label));return isUr&&p?PLACE_UR[p.id]:safe(o.placement);};
- const list=mine.map(o=>`<div class="detail"><span>${new Date(o.created_at).toLocaleDateString()} · ${plU(o)} · ${(isUr?TYPE_UR:TYPE_LABEL)[o.qr_type]||""}${o.delivery_method==="post"?" · "+U("📦 We deliver","📦 ہم ڈیلیور کریں گے"):""}</span><strong>${badge(o)} · Rs. ${o.amount}${o.discount_percent?" ("+o.discount_percent+U("% off","% چھوٹ")+")":""}</strong>${o.status==="approved"?`<div style="display:flex;gap:8px;margin-top:8px"><button class="o" data-pv="${o.id}" style="margin:0">${U("Preview","دیکھیں")}</button><button data-pr="${o.id}" style="margin:0">${U("Print / Save PDF","پرنٹ / PDF محفوظ کریں")}</button></div>`:""}</div>`).join("");
+ const list=mine.map(o=>`<div class="detail"><span>${new Date(o.created_at).toLocaleDateString()} · ${plU(o)} · ${(isUr?TYPE_UR:TYPE_LABEL)[o.qr_type]||""}${o.delivery_method==="post"?" · "+U("📦 We deliver","📦 ہم ڈیلیور کریں گے"):""}</span><strong>${badge(o)} · Rs. ${o.amount}${o.discount_percent?" ("+o.discount_percent+U("% off","% چھوٹ")+")":""}</strong>${o.status==="approved"?`<div style="display:flex;gap:8px;margin-top:8px"><button data-dl="${o.id}" style="margin:0">${U("Download PDF","PDF ڈاؤن لوڈ کریں")}</button><button class="o" data-pv="${o.id}" style="margin:0">${U("Preview","دیکھیں")}</button><button class="o" data-pr="${o.id}" style="margin:0">${U("Print","پرنٹ")}</button></div>`:""}</div>`).join("");
  const id=v.id;
  box.innerHTML=`<h4 style="margin:14px 0 6px">${U("Sticker orders","اسٹیکر آرڈرز")}</h4>`+list+(mine.length?"":"<p class='small'>"+U("No sticker ordered yet. Your QR stickers unlock after your payment is approved.","ابھی کوئی اسٹیکر آرڈر نہیں۔ ادائیگی منظور ہونے کے بعد آپ کے QR اسٹیکر کھل جائیں گے۔")+"</p>")+
   `<label>${U("Where will you stick it?","اسٹیکر کہاں لگائیں گے؟")}</label><select id="op${id}">${PLACES.map(p=>`<option value="${p.id}">${safe(isUr?PLACE_UR[p.id]+" ("+dims(p.t)+")":placeLabel(p))}</option>`).join("")}</select>
@@ -471,9 +587,21 @@ async function renderOrders(v){
   renderOrders(v);
  };
  box.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>previewOrder(v,mine.find(o=>o.id===b.dataset.pv),false));
+ box.querySelectorAll("[data-dl]").forEach(b=>b.onclick=async()=>{const t=b.textContent;b.disabled=true;b.textContent="…";try{await downloadOrder(v,mine.find(o=>o.id===b.dataset.dl));}catch(e){alert(U("Could not create the PDF: ","PDF نہیں بن سکی: ")+e.message);}b.disabled=false;b.textContent=t;});
  box.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>printOrder(v,mine.find(o=>o.id===b.dataset.pr)));
 }
-async function loadPromo(){try{await loadSettings();const {data,error}=await db.rpc("discount_slots_left");if(!error&&data>0){const sp=$("promo").querySelector("span");sp.textContent="🎉 First "+DISC_SLOTS+" customers get "+DISCOUNT_PERCENT+"% OFF!";sp.dataset.en=sp.textContent;sp.dataset.ur="🎉 پہلے "+DISC_SLOTS+" گاہکوں کو "+DISCOUNT_PERCENT+"% رعایت!";if(isUr)sp.textContent=sp.dataset.ur;$("promoLeft").textContent="("+data+" left)";$("promo").classList.remove("hidden");}else $("promo").classList.add("hidden");}catch(e){}}
+async function loadPromo(){ // the slider is visible by default; it is hidden only when the discount is really over or switched off
+ const sl=$("slDisc");
+ try{await loadSettings();const {data,error}=await db.rpc("discount_slots_left");
+  $("slPct").textContent=DISCOUNT_PERCENT+"%";
+  $("slUr").textContent="🎉 پہلے "+DISC_SLOTS+" گاہکوں کو "+DISCOUNT_PERCENT+"% رعایت";
+  $("slEn").textContent="First "+DISC_SLOTS+" customers get "+DISCOUNT_PERCENT+"% OFF";
+  if(!error&&typeof data==="number"){
+   if(data>0&&DISCOUNT_PERCENT>0){$("slLeft").textContent="Only "+data+" spots left · صرف "+data+" جگہیں باقی";const tk=Math.max(0,DISC_SLOTS-data);$("slTaken").textContent=tk+" / "+DISC_SLOTS+" taken · لے چکے";$("slFill").style.width=Math.min(100,DISC_SLOTS?tk/DISC_SLOTS*100:0)+"%";$("slBar").style.display="";sl.classList.remove("hidden");}
+   else sl.classList.add("hidden");
+  }
+ }catch(e){}
+ if(window.sliderRefresh)window.sliderRefresh();}
 
 
 async function signup(){
